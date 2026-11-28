@@ -159,7 +159,7 @@ const S2b = (f: number) => dolly([-0.18, 1.38, 2.45], [0.0, 1.44, -0.45], pushK(
 
 // Shot 3 (99..215): Bursa Efek establishing -> Hard cut Macro Insert on Corporate Podium & Bursa Bell -> OTS Two-Shot
 const S3a = (f: number) => dolly([-0.48, 1.72, 5.45], [-0.08, 1.35, -1.25], pushK(f, 99, 0.0026), { fov: 39, roll: -0.03 });
-const S3b = (f: number) => dolly([-0.68, 1.44, 2.35], [-0.88, 1.38, -2.05], pushK(f, 142, 0.0032, 0.007, 22), { fov: 33, roll: 0.05 });
+const S3b = (f: number) => dolly([0.10, 1.50, 3.10], [-0.50, 1.30, -0.60], pushK(f, 142, 0.0032, 0.007, 22), { fov: 36, roll: 0.05 }); // v2: audit 29 Nov — podium + Budi + sertifikat utuh
 const S3c = (f: number) => dolly([0.42, 1.54, 4.15], [-0.15, 1.38, -0.85], pushK(f, 180, 0.0028), { fov: 36, roll: -0.035 });
 
 // Shot 4 (215..290): Low heroic tilt up at BEI Ticker -> Glide to Two-Shot ("terdaftar di Bursa Efek. Di Indonesia,")
@@ -167,53 +167,53 @@ const S4a = (f: number) => dolly([-0.55, 1.08, 4.25], [-0.05, 1.85, -1.75], push
 const S4b = (f: number) => dolly([0.45, 1.58, 4.65], [0.02, 1.38, -1.05], pushK(f, 252, 0.0026, 0.0055, 22), { fov: 37, roll: 0.035 });
 
 // Shot 5 (290..412): OTS behind Pak Budi -> HERO 2 (f=355) Bursa Hall Two-Shot ("diawasi oleh OJK dan BEI") -> Hard cut Macro ECU on Pak Darma Gavel & OJK Desk -> Whip-glide up to Wall Clock!
-const S5a = (f: number) => dolly([-0.68, 1.58, 3.85], [0.32, 1.38, -1.05], pushK(f, 290, 0.0028), { fov: 37, roll: -0.04 });
+const S5a = (f: number) => dolly([-0.35, 1.58, 3.85], [0.55, 1.38, -1.05], pushK(f, 290, 0.0028), { fov: 37, roll: -0.04 }); // v2: audit 29 Nov — Budi utuh di frame
 const S5b = (f: number) => dolly([0.08, 1.74, 5.75], [0.0, 1.35, -1.25], pushK(f, 322, 0.0022), { fov: 39, roll: 0.015 });
 const S5c = (f: number) => dolly([0.54, 1.36, 2.38], [0.58, 1.24, -1.05], pushK(f, 360, 0.0035, 0.0075, 20), { fov: 33, roll: -0.055 });
-const S5d = (f: number) => dolly([0.48, 2.08, 2.65], [0.86, 2.22, -3.35], pushK(f, 390, 0.0032, 0.0065, 20), { fov: 34, roll: 0.045 });
+const S5d = (f: number) => dolly([0.48, 1.90, 3.10], [0.86, 1.85, -3.35], pushK(f, 390, 0.0032, 0.0065, 20), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — jam + kepala Darma di frame
 
 // Shot 6 (412..513): Macro hold on 09:00-16:00 Operational Wall Clock -> Pull back to High-Angle Two-Shot ("jam operasional bursa di hari kerja.")
-const S6a = (f: number) => dolly([0.42, 2.05, 2.85], [0.86, 2.15, -3.25], pushK(f, 412, 0.0028, 0.006, 24), { fov: 34, roll: 0.045 });
+const S6a = (f: number) => dolly([0.50, 2.10, 2.40], [0.86, 2.20, -3.30], pushK(f, 412, 0.0028, 0.006, 24), { fov: 20, roll: 0.045 }); // v2: audit 29 Nov — macro sejati FOV 20 ke muka jam
 const S6b = (f: number) => dolly([-0.38, 1.68, 4.85], [0.05, 1.38, -1.05], pushK(f, 458, 0.0026), { fov: 38, roll: -0.035 });
 
 // Shot 7 (513..647): Low Dutch push-in on Bro Kevin & Bitcoin -> Hard cut Macro Crane up to 3D Blockchain Cubes & Laser Link
 const S7a = (f: number) => dolly([0.52, 1.12, 3.65], [-0.22, 1.38, -0.75], pushK(f, 513, 0.003, 0.0065, 26), { fov: 36, roll: -0.06 });
-const S7b = (f: number) => dolly([-0.15, 2.15, 2.85], [0.58, 2.42, -3.05], pushK(f, 582, 0.0032, 0.007, 24), { fov: 34, roll: 0.055 });
+const S7b = (f: number) => dolly([-0.15, 1.90, 3.30], [0.40, 2.00, -2.60], pushK(f, 582, 0.0032, 0.007, 24), { fov: 36, roll: 0.055 }); // v2: audit 29 Nov — kubus + kepala Kevin + badge utuh
 
 // Shot 8 (647..796): Wide diagonal cyber framing -> Hard cut ECU on Bro Kevin's Phone ("tanpa otoritas pusat") -> Lateral glide across nodes
 const S8a = (f: number) => dolly([-0.82, 1.68, 5.15], [0.10, 1.36, -1.15], pushK(f, 647, 0.0025), { fov: 39, roll: 0.035 });
-const S8b = (f: number) => dolly([0.12, 1.46, 2.55], [-0.32, 1.42, -0.52], pushK(f, 700, 0.0034, 0.0075, 24), { fov: 32, roll: -0.06 });
+const S8b = (f: number) => dolly([0.12, 1.46, 3.20], [-0.32, 1.15, -0.52], pushK(f, 700, 0.0034, 0.0075, 24), { fov: 36, roll: -0.06 }); // v2: audit 29 Nov — kedua tangan + ponsel masuk frame
 const S8c = (f: number) => zoom([-0.25, 1.62, 4.85], [0.15, 1.38, -1.10], 37, pushK(f, 752, 0.0026), { roll: 0.035 });
 
 // Shot 9 (796..990): Desk-level Macro Insert on Dual 24/7 Trading Monitors -> Whip-glide to Bro Kevin jumping ("24 jam sehari & 7 hari seminggu!") -> Low Heroic Dutch
-const S9a = (f: number) => dolly([-0.48, 1.24, 2.35], [-0.88, 1.14, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 33, roll: -0.05 });
+const S9a = (f: number) => dolly([-0.48, 1.10, 2.35], [-0.88, 0.95, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 33, roll: -0.05 }); // v2: audit 29 Nov — turunkan framing agar Kevin menunjuk monitor masuk frame
 const S9b = (f: number) => dolly([0.42, 1.54, 4.45], [-0.08, 1.42, -0.95], pushK(f, 858, 0.0028, 0.0065, 26), { fov: 37, roll: 0.045 });
 const S9c = (f: number) => dolly([-0.34, 1.08, 2.95], [-0.22, 1.48, -0.55], pushK(f, 928, 0.0035, 0.0075, 26), { fov: 34, roll: -0.065 });
 
 // Shot 10 (990..1123): Macro Prop Insert sweeping across BTC/ETH/SOL pedestals -> Crane pull-back to HERO 3 (f=1050) Wide Cyber Lab -> Hard cut Low-Angle Dutch Close-Up on Bro Kevin & Bitcoin!
-const S10a = (f: number) => dolly([0.66, 1.38, 2.35], [0.64, 1.28, -2.08], pushK(f, 985, 0.0032, 0.007, 20), { fov: 34, roll: 0.05 });
+const S10a = (f: number) => dolly([0.66, 1.38, 3.10], [0.30, 1.30, -1.60], pushK(f, 985, 0.0032, 0.007, 20), { fov: 38, roll: 0.05 }); // v2: audit 29 Nov — 3 pedestal + badge BTC•ETH•SOLANA utuh
 const S10b = (f: number) => dolly([-0.08, 1.74, 5.75], [0.02, 1.34, -1.25], pushK(f, 1020, 0.0022), { fov: 39, roll: -0.015 });
 const S10c = (f: number) => dolly([-0.52, 1.12, 2.65], [-0.44, 1.42, -0.52], pushK(f, 1064, 0.0035, 0.0075, 22), { fov: 33, roll: 0.065 });
 
 // Shot 11 (1123..1397): ARA Set reveal -> HERO 4 (f=1250) Auto Rejection Two-Shot -> Hard cut High-Angle Macro Insert on 3D Green Bars hitting ARA Guardrail -> High-angle crane onto Laporan Keuangan Table!
 const S11a = (f: number) => dolly([-0.68, 1.58, 4.85], [-0.15, 1.36, -1.15], pushK(f, 1123, 0.0026), { fov: 38, roll: -0.035 });
 const S11b = (f: number) => dolly([0.08, 1.76, 5.80], [0.0, 1.34, -1.25], pushK(f, 1210, 0.0022), { fov: 39, roll: 0.015 });
-const S11c = (f: number) => dolly([-0.82, 2.05, 1.85], [-0.66, 1.66, -2.10], pushK(f, 1260, 0.0034, 0.0075, 22), { fov: 34, roll: -0.05 });
-const S11d = (f: number) => dolly([0.92, 2.38, 1.95], [0.76, 1.02, -1.80], pushK(f, 1294, 0.003, 0.0065, 22), { fov: 34, roll: 0.045 });
+const S11c = (f: number) => dolly([-0.82, 2.05, 2.70], [-0.60, 1.60, -2.00], pushK(f, 1260, 0.0034, 0.0075, 22), { fov: 38, roll: -0.05 }); // v2: audit 29 Nov — papan BATAS ARA + guardrail + tokoh utuh
+const S11d = (f: number) => dolly([0.70, 2.00, 1.95], [0.76, 1.10, -1.80], pushK(f, 1294, 0.003, 0.0065, 22), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — kepala Budi utuh di frame bawah
 const S11e = (f: number) => dolly([0.42, 1.62, 4.65], [0.05, 1.38, -1.05], pushK(f, 1348, 0.0025), { fov: 37, roll: -0.03 });
 
 // Shot 12 (1397..1529): High-angle macro insert on Laporan Keuangan Table -> Low heroic push-in on Pak Budi & Calculator
-const S12a = (f: number) => dolly([0.88, 2.38, 2.05], [0.76, 0.98, -1.78], pushK(f, 1397, 0.003, 0.0065, 24), { fov: 34, roll: 0.045 });
+const S12a = (f: number) => dolly([0.55, 2.10, 2.05], [0.76, 0.98, -1.78], pushK(f, 1397, 0.003, 0.0065, 24), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — kepala Budi utuh + kalkulator + laporan
 const S12b = (f: number) => dolly([0.18, 1.38, 3.15], [0.42, 1.40, -0.52], pushK(f, 1456, 0.0032, 0.007, 26), { fov: 34, roll: -0.045 });
 
 // Shot 13 (1529..1728): Storm Room Dutch tilt -> HERO 5 (f=1630) Shocked Bro Kevin + Giant Rollercoaster Chart -> High-Angle Whip-Zoom onto Giant Spike & Crash -> Hard cut ECU on terrified Bro Kevin!
 const S13a = (f: number) => dolly([-0.75, 1.18, 4.35], [-0.25, 1.45, -1.25], pushK(f, 1529, 0.003, 0.0065, 26), { fov: 38, roll: -0.065 });
 const S13b = (f: number) => dolly([-0.08, 1.74, 5.75], [0.0, 1.34, -1.22], pushK(f, 1595, 0.0022), { fov: 39, roll: -0.02 });
-const S13c = (f: number) => dolly([-0.78, 2.24, 1.95], [-0.66, 1.68, -2.10], pushK(f, 1638, 0.0034, 0.0075, 20), { fov: 35, roll: -0.08 });
+const S13c = (f: number) => dolly([-0.78, 2.24, 2.70], [-0.60, 1.70, -2.00], pushK(f, 1638, 0.0034, 0.0075, 20), { fov: 38, roll: -0.08 }); // v2: audit 29 Nov — papan chart + kedua panah + kepala Kevin utuh
 const S13d = (f: number) => dolly([-0.36, 1.52, 2.38], [-0.36, 1.45, -0.52], pushK(f, 1668, 0.0038, 0.0085, 24), { fov: 31, roll: 0.085 });
 
 // Shot 14 (1728..1924): Macro Prop Insert on Global Sentiment & Liquidity Sphere -> Two-shot with Bang Nik -> Crane pull-back on "likuiditas global"
-const S14a = (f: number) => dolly([0.56, 1.48, 2.55], [0.76, 1.28, -2.02], pushK(f, 1728, 0.0032, 0.007, 24), { fov: 33, roll: -0.055 });
+const S14a = (f: number) => dolly([1.15, 1.48, 2.55], [0.76, 1.35, -2.00], pushK(f, 1728, 0.0032, 0.007, 24), { fov: 36, roll: -0.055 }); // v2: audit 29 Nov — sphere dan Bang Nik berdampingan
 const S14b = (f: number) => dolly([-0.42, 1.56, 4.25], [0.05, 1.38, -0.85], pushK(f, 1798, 0.0028, 0.006, 26), { fov: 36, roll: 0.045 });
 const S14c = (f: number) => zoom([0.18, 1.82, 5.45], [0.0, 1.36, -1.15], 38, pushK(f, 1868, 0.0025), { roll: -0.035 });
 

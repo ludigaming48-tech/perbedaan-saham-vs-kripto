@@ -13,6 +13,12 @@
 #      masing-masing ~177 frame (~2,5-4 jam), total dinding ~4 jam.
 #   4. Download 12 artifact chunk-*.mp4, gabung lokal (lihat ACTIONS-RENDER.md).
 #
+#   Mode v2 (perbaikan kamera 29 Nov): 13 job paralel, satu per beat JELEK
+#   (594 frame total; S3b full quality, sisanya dpr 0.5 — SAMA seperti render
+#   lokal di run-v2.sh). Artifact = frame JPEG per beat (v2-s3b .. v2-s14a);
+#   download, taruh di out/demo/frames-v2/, lanjut splice lokal seperti biasa.
+#   Beat pertama yang selesai = bukti pipeline jalan (tanpa test terpisah).
+#
 # Batas yang dipatuhi: tiap job timeout 330 mnt (batas GitHub 360 mnt);
 # artifact total ~12 x 5-20 MB, di bawah jatah 500 MB akun Free.
 # TIDAK ada mining / crypto — ini render video biasa (Remotion + Three.js).
@@ -23,13 +29,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = 30 frame pertama saja (validasi pipeline); full = 12 chunk paralel, 2121 frame"
+        description: "test = 30 frame pertama saja (validasi pipeline); full = 12 chunk paralel, 2121 frame; v2 = 13 beat JELEK paralel, 594 frame (perbaikan kamera)"
         required: true
         default: test
         type: choice
         options:
           - test
           - full
+          - v2
 
 permissions:
   contents: read
@@ -135,4 +142,85 @@ jobs:
         with:
           name: chunk-${{ matrix.chunk }}
           path: chunk-${{ matrix.chunk }}.mp4
+          retention-days: 5
+
+  # ---- Mode v2: 13 job paralel, HANYA 594 frame beat JELEK (perbaikan kamera 29 Nov) ----
+  # S3b full quality (tetangga f0-208 full quality); 12 beat lain dpr 0.5 — SAMA
+  # seperti run-v2.sh lokal. Output = frame JPEG per beat (bukan mp4) supaya
+  # splice lokal tidak berubah: download 13 artifact, taruh di out/demo/frames-v2/.
+  render-v2:
+    if: inputs.mode == 'v2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "s3b"
+            range: "142-180"
+            props: "{}"
+          - chunk: "s5a"
+            range: "290-322"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s5d"
+            range: "390-412"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s6a"
+            range: "413-458"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s7b"
+            range: "582-647"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s8b"
+            range: "700-752"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s9a"
+            range: "796-858"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s10a"
+            range: "990-1020"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s11c"
+            range: "1260-1293"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s11d"
+            range: "1294-1348"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s12a"
+            range: "1397-1456"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s13c"
+            range: "1638-1668"
+            props: '{"post":{"dpr":0.5}}'
+          - chunk: "s14a"
+            range: "1728-1798"
+            props: '{"post":{"dpr":0.5}}'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ matrix.chunk }} (${{ matrix.range }})
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames-fast.mjs DemoShort out/demo/frames-v2-${{ matrix.chunk }} "${{ matrix.range }}" '${{ matrix.props }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v2-${{ matrix.chunk }}
+          path: out/demo/frames-v2-${{ matrix.chunk }}
           retention-days: 5
