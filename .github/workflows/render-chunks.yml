@@ -1,0 +1,138 @@
+# Render DemoShort ("Perbedaan Saham vs Kripto") di GitHub Actions — GRATIS.
+#
+# Kenapa ini: repo PUBLIK di GitHub dapat standard runner (4 vCPU / 16 GB)
+# GRATIS dan TANPA BATAS menit (aturan GitHub: "Use of the standard
+# GitHub-hosted runners is free and unlimited on public repositories").
+# Jauh di atas VM Muse (1,5 CPU bersama, 6 GB RAM, tanpa GPU).
+#
+# Cara pakai:
+#   1. Push repo ini ke repo GitHub PUBLIK (lihat ACTIONS-RENDER.md).
+#   2. Tab Actions > "Render DemoShort chunks" > Run workflow > mode: test
+#      dulu (30 frame, ~30-45 mnt) untuk membuktikan pipeline jalan.
+#   3. Kalau test lolos, Run workflow > mode: full — 12 job paralel,
+#      masing-masing ~177 frame (~2,5-4 jam), total dinding ~4 jam.
+#   4. Download 12 artifact chunk-*.mp4, gabung lokal (lihat ACTIONS-RENDER.md).
+#
+# Batas yang dipatuhi: tiap job timeout 330 mnt (batas GitHub 360 mnt);
+# artifact total ~12 x 5-20 MB, di bawah jatah 500 MB akun Free.
+# TIDAK ada mining / crypto — ini render video biasa (Remotion + Three.js).
+
+name: Render DemoShort chunks
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 30 frame pertama saja (validasi pipeline); full = 12 chunk paralel, 2121 frame"
+        required: true
+        default: test
+        type: choice
+        options:
+          - test
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  # ---- Mode test: 1 job, frame 0-29, membuktikan npm ci + Chrome + render jalan ----
+  test:
+    if: inputs.mode == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames 0-29
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames.mjs DemoShort out/demo/frames-chunk-test "0-29"
+      - name: Encode test mp4
+        run: python3 scripts/encode-chunk.py out/demo/frames-chunk-test chunk-test.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-test
+          path: chunk-test.mp4
+          retention-days: 5
+
+  # ---- Mode full: 12 job paralel, 2121 frame (0..2120) ----
+  render:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "01"
+            range: "0-176"
+          - chunk: "02"
+            range: "177-353"
+          - chunk: "03"
+            range: "354-530"
+          - chunk: "04"
+            range: "531-707"
+          - chunk: "05"
+            range: "708-884"
+          - chunk: "06"
+            range: "885-1061"
+          - chunk: "07"
+            range: "1062-1238"
+          - chunk: "08"
+            range: "1239-1415"
+          - chunk: "09"
+            range: "1416-1592"
+          - chunk: "10"
+            range: "1593-1769"
+          - chunk: "11"
+            range: "1770-1946"
+          - chunk: "12"
+            range: "1947-2120"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ matrix.range }}
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames.mjs DemoShort out/demo/frames-chunk-${{ matrix.chunk }} "${{ matrix.range }}"
+      - name: Encode chunk mp4
+        run: python3 scripts/encode-chunk.py out/demo/frames-chunk-${{ matrix.chunk }} chunk-${{ matrix.chunk }}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: chunk-${{ matrix.chunk }}.mp4
+          retention-days: 5
