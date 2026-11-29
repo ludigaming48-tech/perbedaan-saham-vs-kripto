@@ -167,7 +167,7 @@ const S4a = (f: number) => dolly([-0.55, 1.08, 4.25], [-0.05, 1.85, -1.75], push
 const S4b = (f: number) => dolly([0.45, 1.58, 4.65], [0.02, 1.38, -1.05], pushK(f, 252, 0.0026, 0.0055, 22), { fov: 37, roll: 0.035 });
 
 // Shot 5 (290..412): OTS behind Pak Budi -> HERO 2 (f=355) Bursa Hall Two-Shot ("diawasi oleh OJK dan BEI") -> Hard cut Macro ECU on Pak Darma Gavel & OJK Desk -> Whip-glide up to Wall Clock!
-const S5a = (f: number) => dolly([-0.35, 1.58, 3.85], [0.55, 1.38, -1.05], pushK(f, 290, 0.0028), { fov: 37, roll: -0.04 }); // v2: audit 29 Nov — Budi utuh di frame
+const S5a = (f: number) => dolly([-0.90, 1.60, 3.30], [0.52, 1.35, -1.05], pushK(f, 290, 0.0028), { fov: 33, roll: -0.04 }); // v2.1 attempt-2b: OTS murni — fov 33 + pan kanan, wajah Budi keluar kiri
 const S5b = (f: number) => dolly([0.08, 1.74, 5.75], [0.0, 1.35, -1.25], pushK(f, 322, 0.0022), { fov: 39, roll: 0.015 });
 const S5c = (f: number) => dolly([0.54, 1.36, 2.38], [0.58, 1.24, -1.05], pushK(f, 360, 0.0035, 0.0075, 20), { fov: 33, roll: -0.055 });
 const S5d = (f: number) => dolly([0.48, 1.90, 3.10], [0.86, 1.85, -3.35], pushK(f, 390, 0.0032, 0.0065, 20), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — jam + kepala Darma di frame
@@ -186,7 +186,7 @@ const S8b = (f: number) => dolly([0.12, 1.46, 3.20], [-0.32, 1.15, -0.52], pushK
 const S8c = (f: number) => zoom([-0.25, 1.62, 4.85], [0.15, 1.38, -1.10], 37, pushK(f, 752, 0.0026), { roll: 0.035 });
 
 // Shot 9 (796..990): Desk-level Macro Insert on Dual 24/7 Trading Monitors -> Whip-glide to Bro Kevin jumping ("24 jam sehari & 7 hari seminggu!") -> Low Heroic Dutch
-const S9a = (f: number) => dolly([-0.48, 1.10, 2.35], [-0.88, 0.95, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 33, roll: -0.05 }); // v2: audit 29 Nov — turunkan framing agar Kevin menunjuk monitor masuk frame
+const S9a = (f: number) => dolly([-0.48, 1.10, 2.35], [-0.88, 0.95, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 24, roll: -0.05 }); // v2.1 attempt-2: monitor-only ketat, Kevin keluar frame
 const S9b = (f: number) => dolly([0.42, 1.54, 4.45], [-0.08, 1.42, -0.95], pushK(f, 858, 0.0028, 0.0065, 26), { fov: 37, roll: 0.045 });
 const S9c = (f: number) => dolly([-0.34, 1.08, 2.95], [-0.22, 1.48, -0.55], pushK(f, 928, 0.0035, 0.0075, 26), { fov: 34, roll: -0.065 });
 
