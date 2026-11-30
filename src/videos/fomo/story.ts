@@ -161,8 +161,12 @@ const S1a = (f: number) => dolly([-0.42, 1.35, 1.77], [-0.35, 1.25, -0.52], push
 // Shot 2 (90..180): Two-shot glide Santai -> Antusias, lalu MCU Santai menunjuk
 // v3 (badge DIHAPUS): S2a dirapatkan (z 4,30→3,40, fov 37→33) + S2b MCU Santai
 // lebih dekat (z 3,10→2,40, fov 34→30) — dua tokoh memenuhi frame tanpa badge.
+// v3.1 (framing fix, terverifikasi di final v3.0): push-in v3 mendorong Antusias
+// (x -0,55) keluar tepi kiri — f120 wajah setengah terpotong, f135 ~50% keluar.
+// Perbaikan: z 3,40→3,80, fov 33→34, bidik x -0,05→-0,15 (tengah kedua tokoh),
+// push 0,0026→0,0012 — kedua tokoh utuh sepanjang S2a, tetap lebih dekat dari v2.
 // Aturan 0: EYE / MEDIUM→MCU / FRONTAL / DOLLY / DAY.
-const S2a = (f: number) => dolly([0.45, 1.56, 3.40], [-0.05, 1.38, -0.85], pushK(f, 90, 0.0026), { fov: 33, roll: 0.03 });
+const S2a = (f: number) => dolly([0.45, 1.56, 3.80], [-0.15, 1.38, -0.85], pushK(f, 90, 0.0012), { fov: 34, roll: 0.03 });
 const S2b = (f: number) => dolly([-0.10, 1.50, 2.40], [0.30, 1.42, -0.55], pushK(f, 140, 0.0032, 0.0065, 18), { fov: 30, roll: -0.04 });
 
 // Shot 3 (180..300): KLIP 2D HP chat — kamera 3D statis (tidak dirender)
@@ -197,18 +201,26 @@ const S6b = (f: number) => dolly([-0.15, 1.48, 2.30], [-0.20, 1.40, -0.53], push
 // v2 (Aturan 6): OTS dipertahankan; DOF diubah CRISP di dofAt() supaya badge "LANGKAH 1" tajam (v1: lembut/blur).
 // v3 (badge DIHAPUS): S7a OTS lebih dekat ke tangan + kertas (kamera z 1,30→0,60, fov 38→32,
 // bidik y 1,05 = meja/tangan; hanya f660-699 — f700-809 klip 2D, jangan sentuh).
+// v3.1 (framing fix, terverifikasi di final v3.0): z 0,60 TERLALU dekat — f680 wajah
+// terpotong di tepi kanan + kertas/tangan hampir tak terlihat + slab merah foreground
+// mendominasi pojok kanan bawah. Mundur: z 0,60→1,20, fov 32→36, bidik [0,95, 1,00]
+// (tengah kepala–kertas), push 0,003→0,0015 — kepala + kertas + tangan masuk frame.
 // Latar: meja kerja rapi + terang netral (day) — sudah sesuai situasi PENJELASAN, tidak diubah.
-// Aturan 0: HIGH (y 1,95) / MEDIUM-DEKAT (fov 32) / OTS / DOLLY / DAY.
-const S7a = (f: number) => dolly([0.35, 1.95, 0.60], [0.95, 1.05, -1.95], pushK(f, 660, 0.003, 0.006, 16), { fov: 32, roll: -0.02 });
+// Aturan 0: HIGH (y 1,90) / MEDIUM-DEKAT (fov 36) / OTS / DOLLY / DAY.
+const S7a = (f: number) => dolly([0.20, 1.90, 1.20], [0.85, 1.00, -1.85], pushK(f, 660, 0.0015, 0.006, 16), { fov: 36, roll: -0.02 });
 const S7b = (f: number) => dolly([0.20, 2.05, 1.30], [0.95, 1.15, -2.10], 1, { fov: 38, roll: -0.02 });
 
 // Shot 8 (810..960): Wide Serius menggambar garis batas -> Low-angle dari garis naik ke tokoh
 // v2: S8a WIDE (z 4,60→5,30, fov 38→39) — Aturan 1: beda dari S7a OTS & S9a high-angle (jarak + sudut).
 // v3 (badge DIHAPUS): S8a dirapatkan (z 5,30→4,20, fov 39→35) + S8b MCU Serius + garis
 // batas merah + Antusias (z 3,40→2,70, fov 36→31).
+// v3.1 (framing fix, terverifikasi di final v3.0): S8b v3 mendorong Antusias (x +0,45)
+// keluar tepi kanan — f905 wajah ~50% terpotong (pembicara tak terlihat saat bertanya
+// "Terus gimana biar nggak kena?"). Perbaikan: z 2,70→2,90, fov 31→33, bidik x
+// -0,05→+0,10 (tengah kedua tokoh: Serius x -0,20, Antusias x +0,45), push 0,003→0,0015.
 // Aturan 0 S8a: EYE (y 1,60) / MEDIUM-WIDE (fov 35) / FRONTAL / DOLLY / DAY.
 const S8a = (f: number) => dolly([-0.50, 1.60, 4.20], [0.0, 1.30, -1.00], pushK(f, 810, 0.0026), { fov: 35, roll: -0.03 });
-const S8b = (f: number) => dolly([0.15, 1.15, 2.70], [-0.05, 1.35, -1.00], pushK(f, 890, 0.003, 0.006, 18), { fov: 31, roll: 0.04 });
+const S8b = (f: number) => dolly([0.15, 1.15, 2.90], [0.10, 1.35, -1.00], pushK(f, 890, 0.0015, 0.006, 18), { fov: 33, roll: 0.04 });
 
 // Shot 9 (960..1110): Wide kamar malam, Antusias tidur -> slow crane naik — REVISI: kamera lebih dekat/ketat ke tempat tidur
 // v2: HIGH-ANGLE SEPI (Aturan 2) — kamera y 2,45 (15° ke bawah, look y 1,00), STATIC lalu crane pelan y→2,55.
