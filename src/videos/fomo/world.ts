@@ -218,9 +218,11 @@ export class World {
       this.lampHalo.scale.setScalar(2.0 + 0.08 * Math.sin(ws.t * 4.2));
     } else if (ws.setKind === "volatile") {
       this.lampHalo.visible = true;
-      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(1.95, 0.45, 0.65);
+      // v2: S5 (ember) sirene oranye + denyut lebih cepat (menekan/chaos, latar TEGANG); S6 (space) tetap merah-pink.
+      const ember = id === 5;
+      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(ember ? 2.3 : 1.95, ember ? 0.7 : 0.45, ember ? 0.25 : 0.65);
       this.lampHalo.position.set(0.92, 2.55, -1.65);
-      this.lampHalo.scale.setScalar(2.7 + 0.28 * Math.sin(ws.t * 9.5));
+      this.lampHalo.scale.setScalar(2.7 + 0.28 * Math.sin(ws.t * (ember ? 14 : 9.5)));
     } else {
       this.lampHalo.visible = false;
     }

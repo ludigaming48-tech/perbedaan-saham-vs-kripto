@@ -191,6 +191,7 @@ const CONTACT: Record<LightName, [number, number, number]> = {
   night: [0.18, 0.16, 0.30],
   golden: [0.24, 0.20, 0.33],
   day: [0.20, 0.21, 0.33],
+  ember: [0.20, 0.14, 0.26],
 };
 const TAIL: [number, number, number] = [0.38, 0.36, 0.56];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };

@@ -4,7 +4,7 @@
 // - "night": Cyber Blockchain Node Lab 24/7 (deep indigo-violet night + cyan/gold neon contrast)
 // - "space": Storm Room Volatilitas Ekstrem Kripto (dramatic magenta-violet storm + crimson/neon contrast)
 type C3 = [number, number, number];
-export type LightName = "space" | "night" | "golden" | "day";
+export type LightName = "space" | "night" | "golden" | "day" | "ember";
 
 export type LightPreset = {
   az: number; el: number;
@@ -53,6 +53,17 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     sunCol: "#fff3e0", sunI: 2.9, sky: "#dcecff", ground: "#b49a78", hemiI: 0.56,
     bias: -0.00025, normalBias: 0.015,
   },
+  // v2 FOMO S5 "JEBAKAN EMOSI" (tegang/panik): space digelapkan + merah/oranye dominan.
+  // Dipakai HANYA Shot 5; Shot 6 tetap "space" supaya latar S5 vs S6 ikut beda (Aturan 1).
+  ember: {
+    az: 50, el: 34,
+    lit: [1.62, 1.18, 0.95], shade: [0.30, 0.16, 0.26], lift: [0.06, 0.03, 0.08], lambert: 0.35, sideK: 0.84, term: 0.18,
+    charTint: [1.0, 0.88, 0.82], charShade: 0.86, charGrad: 0.09, bodyGrad: 0.21, sideTint: [0.88, 0.78, 0.82],
+    blob: [0.50, 0.38, 0.44], actorShadow: true,
+    top: "#1c0605", hor: "#a83218", skyCurve: [0.05, 0.55, 0.85], fog: "#2a0a10", fogNear: 35, fogFar: 340, sunDisc: "#ffb08a",
+    sunCol: "#ff9a5a", sunI: 3.0, sky: "#e8b09a", ground: "#4a2620", hemiI: 0.55,
+    bias: -0.00025, normalBias: 0.015,
+  },
 };
 
 export type WorldLook = {
@@ -91,5 +102,12 @@ export const LOOK: Record<LightName, WorldLook> = {
     cloud: { lit: "#ffffff", mid: "#d9e4f0", shade: "#9bb2cc" },
     bounce: [0, 0, 0],
     sat: 1.08,
+  },
+  ember: {
+    sky: { c: ["#b03a20", "#82241a", "#571410", "#300b08", "#160404"], e: [0, 4, 10, 22, 42] },
+    water: { near: "#5a1e16", mid: "#421410", far: "#2a0c08", crest: "#ff9a5a", trough: "#1c0705", glint: "#ffd0a0", shade: [0.50, 0.36, 0.42] },
+    cloud: { lit: "#ffb08a", mid: "#c05a34", shade: "#6e2418" },
+    bounce: [0.04, 0.01, 0.01],
+    sat: 1.12,
   },
 };

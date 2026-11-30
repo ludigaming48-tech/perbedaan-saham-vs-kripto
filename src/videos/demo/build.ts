@@ -776,8 +776,9 @@ export const buildVolatileSet = () => {
   // Overhead Warning Header Banner (x = 0.0, y = 3.28, z = -3.32, width = 1.68m)
   b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 3.28, -3.32), headerM);
 
-  // ---- Back-Left: 3D Rollercoaster Spike & Crash Rig (x = -0.66, z = -2.15) ----
-  const vx = -0.66, vz = -2.15;
+  // ---- Back-Left: 3D Rollercoaster Spike & Crash Rig (x = -0.46, z = -2.15) ----
+  // v2: digeser kanan dari vx=-0.66 — tepi kiri papan "TANPA AUTO REJECTION!" terpotong di S5a
+  const vx = -0.46, vz = -2.15;
   b.add(new THREE.BoxGeometry(1.26, 0.56, 0.58).translate(vx, 0.28, vz), darkM);
   b.add(new THREE.BoxGeometry(1.22, 1.56, 0.10).translate(vx, 1.34, vz), boardM);
   // Giant Green Pump Candlestick shooting WAY ABOVE the frame top (no ARA limit!)
@@ -896,8 +897,12 @@ export const buildRoomSet = () => {
   // Garis batas merah di lantai (S8 LANGKAH 2; di shot lain jadi aksen desain)
   b.add(new THREE.BoxGeometry(2.4, 0.025, 0.10).translate(0, 0.045, -0.85), redM);
 
-  // Papan "3 LANGKAH ANTI FOMO" di dinding belakang (x=0, y=3.05, z=-3.48)
-  b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 3.05, -3.48), boardM);
+  // Papan "3 LANGKAH ANTI FOMO" di dinding belakang (x=0, y=2.85, z=-3.48)
+  // v2: y=3.05 -> 2.85 (uji 2.60: papan masuk zona badge, baris 1-2 tertutup badge di f45;
+  // uji 2.75: baris 1 masih di belakang badge di f45 — di 2.85 baris 1 (~2.95) bersih di ATAS badge
+  // pada f45 dan tepat di tepi atas frame saat push-in berakhir (f89); tepi atas papan boleh terpotong
+  // sedikit di f80-89 asal teks baris 1 tetap terbaca.
+  b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 2.85, -3.48), boardM);
 
   // Jendela langit siang di dinding kanan-belakang (x=+1.55, y=2.35, z=-3.48)
   b.add(new THREE.BoxGeometry(1.05, 1.30, 0.08).translate(1.55, 2.35, -3.48), winM);
@@ -1038,6 +1043,17 @@ export const buildFomoStageSet = () => {
   b.add(new THREE.CylinderGeometry(0.46, 0.46, 0.12, 24).rotateX(Math.PI / 2).translate(0, 1.42, -2.12), goldM);
   b.add(new THREE.BoxGeometry(0.66, 0.66, 0.04).translate(0, 1.42, -2.05), medallionM);
 
+  // ---- v2: confetti jatuh di lantai marmer depan panggung (statis, suasana selebrasi/lega) ----
+  // 24 serpih warna-warni, posisi deterministik (rng seed 7) supaya render Actions identik
+  const confR = rng(7);
+  const confCols = ["#e74c3c", "#2ecc71", "#f1c40f", "#00d2d3", "#ff8c28", "#9b59b6"];
+  const confMats = confCols.map((c, i) => lam("fomoConfetti" + i, () => ({ color: c })));
+  for (let i = 0; i < 24; i++) {
+    const cx = -1.6 + confR() * 3.2, cz = 0.3 + confR() * 1.3;
+    const geo = new THREE.BoxGeometry(0.07, 0.006, 0.05).rotateY(confR() * Math.PI).translate(cx, 0.008, cz);
+    b.add(geo, confMats[i % confMats.length]);
+  }
+
   // Framing background trees
   addTree(b, -2.65, 0, -4.8, 3.8, 11);
   addTree(b, 2.65, 0, -4.8, 3.9, 23);
@@ -1045,6 +1061,15 @@ export const buildFomoStageSet = () => {
   addTree(b, 3.1, 0, -8.8, 4.1, 49);
 
   b.build(g, true);
+
+  // ---- v2: lampu hangat (string lights) di bawah balok atas panggung — cahaya hangat penutup ----
+  const warmDotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.4, 0.5), fog: false });
+  for (let i = 0; i < 8; i++) {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), warmDotMat);
+    dot.position.set(-1.7 + i * 0.486, 3.50, -3.05);
+    dot.layers.set(NOINK);
+    g.add(dot);
+  }
 
   // ---- Motivated HDR Glowing Accents (NOINK Bloom Layer) ----
   const redGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.4, 0.4), fog: false });

@@ -191,6 +191,7 @@ const CONTACT: Record<LightName, [number, number, number]> = {
   night: [0.18, 0.16, 0.30],
   golden: [0.24, 0.20, 0.33],
   day: [0.20, 0.21, 0.33],
+  ember: [0.20, 0.14, 0.26],
 };
 const TAIL: [number, number, number] = [0.38, 0.36, 0.56];
 const toSrgb = (v: number) => { const c = clamp01(v); return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055; };
@@ -374,6 +375,24 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       x: -0.30, y: 2.02 + Math.sin(t * 3.8) * 0.03, z: -0.95,
       w: 0.62, h: 0.36,
     });
+
+    // v2 (latar S1): dinding bukan lagi polos — 2 kartu notifikasi grup chat mengambang
+    // di dinding belakang, mengapit badge; kata-kata ASLI dari klip S3 (bukan fakta baru).
+    // Posisi dihitung masuk frustum S1 (fov 33) di awal maupun akhir push-in.
+    out.fx.push({
+      key: "fx|notif|beli-koin",
+      cw: 560, ch: 260,
+      draw: (p) => fxBadge(p, "BELI KOIN INI!", "GRUP CUAN • 09:41", "#2ecc71", "#ffffff"),
+      x: -0.80, y: 2.20 + Math.sin(t * 3.0) * 0.02, z: -3.30,
+      w: 0.42, h: 0.20,
+    });
+    out.fx.push({
+      key: "fx|notif|cuan-200",
+      cw: 560, ch: 260,
+      draw: (p) => fxBadge(p, "CUAN 200%!", "GRUP CUAN • 09:42", "#2e86c1", "#ffffff"),
+      x: 0.55, y: 2.20 + Math.sin(t * 3.0 + 1.5) * 0.02, z: -3.30,
+      w: 0.42, h: 0.20,
+    });
   } else if (id === 2) {
     // Shot 2 (90..180): "Itu namanya FOMO. Fear of missing out, takut ketinggalan."
     // Si Santai menjelaskan sambil menunjuk; Si Antusias mulai paham.
@@ -549,7 +568,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       key: "fx|badge|langkah1",
       cw: 560, ch: 260,
       draw: (p) => fxBadge(p, "LANGKAH 1: TULIS ALASANMU", "KENAPA MAU BELI KOIN INI?", "#2e86c1", "#ffffff"),
-      x: 0.60, y: 1.85 + Math.sin(t * 4.0) * 0.03, z: -0.95,
+      // v2: x 0.60 -> 0.68 — push-in S7a (f660-699) menggeser badge ke kiri sampai tepi kiri frame terpotong
+      // di v1 f695 (terbukti di frame v1); geser +0,08 m supaya badge utuh sampai f699.
+      x: 0.68, y: 1.85 + Math.sin(t * 4.0) * 0.03, z: -0.95,
       w: 0.58, h: 0.36,
     });
   } else if (id === 8) {

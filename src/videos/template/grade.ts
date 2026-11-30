@@ -178,14 +178,21 @@ export const GRADE_NIGHT2: GradeParams = {
   tintS: [0.022, 0.004], tintM: [0.004, 0.002], tintH: [-0.01, 0.006],
   vig: [0.18, 0.42],
 };
-export type GradeKey = "space" | "night" | "golden" | "day";
+export const GRADE_EMBER2: GradeParams = {
+  ky: [0, 0.095, 0.26, 0.57, 0.82, 0.94, 1],
+  sat: [1.08, 1.14, 1.1],
+  tintS: [0.055, 0.002], tintM: [0.02, 0.0], tintH: [-0.004, 0.002],
+  vig: [0.18, 0.42],
+};
+export type GradeKey = "space" | "night" | "golden" | "day" | "ember";
 export const GRADES: Record<GradeKey, GradeParams> = {
   space: GRADE_SPACE2,
   night: GRADE_NIGHT2,
   golden: GRADE_GOLDEN2,
   day: GRADE_DAY2,
+  ember: GRADE_EMBER2,
 };
-export const GRADE_STRENGTH: Record<GradeKey, number> = { space: 1, night: 1, golden: 1, day: 1 };
+export const GRADE_STRENGTH: Record<GradeKey, number> = { space: 1, night: 1, golden: 1, day: 1, ember: 1 };
 /** Apply the preset of a light to the effect (only touches uniforms when the light changes). */
 export function gradeFor(fx: GradeEffect, light: GradeKey) {
   const tag = fx as unknown as { _light?: string };
