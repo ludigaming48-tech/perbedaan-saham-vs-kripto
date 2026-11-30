@@ -820,3 +820,251 @@ export const buildVolatileSet = () => {
 
   return g;
 };
+
+// ===============================================================================================================
+// HERO SET 6: KAMAR / RUANG BELAJAR CERITACUAN (FOMO & kawan-kawan)
+// ===============================================================================================================
+/** Jendela langit siang (matahari + awan) — preset "night" meredupkannya di shot malam */
+export const roomWindowNightTex = () => ctex("roomWindowNight", 512, 640, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 640);
+  gr.addColorStop(0, "#0b1026"); gr.addColorStop(0.6, "#1b2a52"); gr.addColorStop(1, "#2c4a7a");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
+  // moon + craters
+  g.fillStyle = "#f4f1de"; g.beginPath(); g.arc(380, 130, 52, 0, Math.PI * 2); g.fill();
+  g.fillStyle = "#d9d4b8";
+  g.beginPath(); g.arc(362, 116, 10, 0, Math.PI * 2); g.arc(396, 146, 14, 0, Math.PI * 2); g.arc(372, 152, 7, 0, Math.PI * 2); g.fill();
+  // stars
+  g.fillStyle = "#ffffff";
+  const stars: [number, number, number][] = [[60,80,3],[150,60,2],[240,140,3],[90,200,2],[330,220,2],[180,260,3],[420,300,2],[120,330,2],[260,380,3],[60,430,2],[380,430,3],[200,480,2],[320,520,2],[90,560,3]];
+  for (const [sx, sy, r] of stars) { g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill(); }
+  // wood cross-frame (sama seperti jendela siang)
+  g.fillStyle = "#6b4423";
+  g.fillRect(246, 0, 20, 640); g.fillRect(0, 310, 512, 20);
+  g.fillRect(0, 0, 512, 18); g.fillRect(0, 622, 512, 18); g.fillRect(0, 0, 18, 640); g.fillRect(494, 0, 18, 640);
+});
+
+export const roomWindowTex = () => ctex("roomWindowTex", 512, 640, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 640);
+  gr.addColorStop(0, "#7ec8f7"); gr.addColorStop(0.6, "#bfe6fb"); gr.addColorStop(1, "#e8f7ff");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
+  g.fillStyle = "#ffd43b"; g.strokeStyle = "#e67e22"; g.lineWidth = 10;
+  g.beginPath(); g.arc(380, 130, 62, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "#ffffff";
+  for (const [cx, cy, s] of [[130, 180, 1], [300, 300, 0.8], [120, 430, 0.9]] as const) {
+    g.beginPath();
+    g.ellipse(cx, cy, 70 * s, 30 * s, 0, 0, Math.PI * 2);
+    g.ellipse(cx + 45 * s, cy + 10 * s, 50 * s, 24 * s, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+  g.fillStyle = "#8f5d3b";
+  g.fillRect(246, 0, 20, 640);
+  g.fillRect(0, 310, 512, 20);
+});
+
+export const buildRoomSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+
+  const floorM = lam("roomFloor", () => ({ map: rep(planksHD(), 3, 3) }));
+  const wallM = lam("roomWall", () => ({ color: "#f2e3c9" }));
+  const trimM = lam("roomTrim", () => ({ color: "#8f5d3b" }));
+  const woodM = lam("roomWood", () => ({ map: beamHD() }));
+  const whiteM = lam("roomWhite", () => ({ color: "#f8f6f0" }));
+  const tealM = lam("roomTeal", () => ({ color: "#148f77" }));
+  const blueM = lam("roomBlue", () => ({ color: "#2e86c1" }));
+  const redM = lam("roomRed", () => ({ color: "#d9382e" }));
+  const paperM = lam("roomPaper", () => ({ color: "#fffdf5" }));
+  const rugM = lam("roomRug", () => ({ map: rugTex("#8f2d38", "#e0a84c") }));
+  const winM = lam("roomWin", () => ({ map: roomWindowTex() }));
+  const boardM = lam("roomBoard", () => ({
+    map: headerBannerTex("3 LANGKAH ANTI FOMO", "TULIS • BATAS • TIDUR", "#1e272e", "#ffd43b"),
+  }));
+  const pasarM = lam("roomPasar", () => ({
+    map: plinthSignTex("PASAR MINI", "TETAP DI TEMPAT", "#1b4d3e", "#ffd43b"),
+  }));
+
+  // Lantai kayu + dinding krem + lis kayu
+  b.add(new THREE.BoxGeometry(16, 0.3, 12).translate(0, -0.15, -1.0), floorM);
+  b.add(new THREE.BoxGeometry(11.0, 5.8, 0.28).translate(0, 2.9, -3.65), wallM);
+  b.add(new THREE.BoxGeometry(11.0, 0.28, 0.34).translate(0, 0.42, -3.52), trimM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(-2.35, 2.9, -0.8), wallM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(2.35, 2.9, -0.8), wallM);
+
+  // Karpet tengah
+  b.add(new THREE.BoxGeometry(2.4, 0.04, 1.7).translate(0, 0.02, -1.1), rugM);
+
+  // Garis batas merah di lantai (S8 LANGKAH 2; di shot lain jadi aksen desain)
+  b.add(new THREE.BoxGeometry(2.4, 0.025, 0.10).translate(0, 0.045, -0.85), redM);
+
+  // Papan "3 LANGKAH ANTI FOMO" di dinding belakang (x=0, y=3.05, z=-3.48)
+  b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 3.05, -3.48), boardM);
+
+  // Jendela langit siang di dinding kanan-belakang (x=+1.55, y=2.35, z=-3.48)
+  b.add(new THREE.BoxGeometry(1.05, 1.30, 0.08).translate(1.55, 2.35, -3.48), winM);
+  b.add(new THREE.BoxGeometry(1.17, 0.09, 0.16).translate(1.55, 1.66, -3.42), trimM);
+  b.add(new THREE.BoxGeometry(1.17, 0.09, 0.16).translate(1.55, 3.04, -3.42), trimM);
+
+  // Pintu di kiri-belakang (x=-2.02, y=1.05, z=-3.50)
+  b.add(new THREE.BoxGeometry(0.95, 2.10, 0.10).translate(-2.02, 1.05, -3.50), trimM);
+  b.add(new THREE.SphereGeometry(0.045, 10, 8).translate(-1.65, 1.02, -3.42), blueM);
+
+  // ---- Tempat tidur kiri (x=-0.95, z=-2.55) ----
+  const bedX = -0.95, bedZ = -2.55;
+  b.add(new THREE.BoxGeometry(1.15, 0.28, 1.9).translate(bedX, 0.22, bedZ), woodM);
+  b.add(new THREE.BoxGeometry(1.05, 0.18, 1.8).translate(bedX, 0.45, bedZ), whiteM);
+  b.add(new THREE.BoxGeometry(0.95, 0.12, 0.85).translate(bedX, 0.58, bedZ + 0.45), tealM);
+  b.add(new THREE.BoxGeometry(0.55, 0.12, 0.35).translate(bedX - 0.15, 0.60, bedZ - 0.72), whiteM);
+
+  // ---- Meja belajar kanan (x=+1.15, z=-2.35) + kertas + pensil ----
+  const dx = 1.15, dz = -2.35;
+  b.add(new THREE.BoxGeometry(1.15, 0.07, 0.65).translate(dx, 0.78, dz), woodM);
+  b.add(new THREE.BoxGeometry(0.08, 0.76, 0.55).translate(dx - 0.5, 0.38, dz), woodM);
+  b.add(new THREE.BoxGeometry(0.08, 0.76, 0.55).translate(dx + 0.5, 0.38, dz), woodM);
+  b.add(new THREE.BoxGeometry(0.42, 0.012, 0.55).rotateY(0.12).translate(dx - 0.1, 0.825, dz), paperM);
+  b.add(new THREE.BoxGeometry(0.03, 0.015, 0.28).rotateY(-0.35).translate(dx + 0.28, 0.825, dz + 0.05), redM);
+
+  // ---- Kios pasar mini kanan-depan (x=+1.55, z=-1.35) ----
+  const sx = 1.55, sz = -1.35;
+  b.add(new THREE.BoxGeometry(0.95, 0.55, 0.55).translate(sx, 0.275, sz), woodM);
+  // Atap awning garis merah-putih (miring ke depan)
+  for (let i = 0; i < 5; i++) {
+    const m = i % 2 === 0 ? redM : whiteM;
+    b.add(new THREE.BoxGeometry(0.21, 0.03, 0.75).rotateX(0.12).translate(sx - 0.42 + i * 0.21, 0.78, sz), m);
+  }
+  b.add(new THREE.BoxGeometry(0.05, 0.24, 0.05).translate(sx - 0.45, 0.66, sz - 0.32), woodM);
+  b.add(new THREE.BoxGeometry(0.05, 0.24, 0.05).translate(sx + 0.45, 0.66, sz - 0.32), woodM);
+  // 2 peti + papan PASAR
+  b.add(new THREE.BoxGeometry(0.32, 0.26, 0.32).translate(sx - 0.22, 0.68, sz + 0.05), woodM);
+  b.add(new THREE.BoxGeometry(0.28, 0.22, 0.28).translate(sx + 0.22, 0.66, sz - 0.02), woodM);
+  b.add(new THREE.BoxGeometry(0.72, 0.34, 0.05).translate(sx, 0.42, sz + 0.30), pasarM);
+
+  // ---- Lampu lantai hangat (x=-1.7, z=-2.9) ----
+  b.add(new THREE.CylinderGeometry(0.025, 0.025, 1.5, 8).translate(-1.7, 0.75, -2.9), trimM);
+  b.add(new THREE.ConeGeometry(0.26, 0.30, 12).translate(-1.7, 1.62, -2.9), blueM);
+
+  b.build(g, true);
+
+  // Halo lampu hangat (NOINK) di atas lampu lantai
+  const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.25, 0.55), fog: false });
+  const lampGlow = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), lampMat);
+  lampGlow.position.set(-1.7, 1.62, -2.9);
+  lampGlow.layers.set(NOINK);
+  g.add(lampGlow);
+
+  // Jendela malam (bulan + bintang) — 1 cm di depan jendela siang, toggle via world.ts (light === "night")
+  const winNightM = lam("roomWinNight", () => ({ map: roomWindowNightTex() }));
+  const winNight = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.30), winNightM);
+  winNight.position.set(1.55, 2.35, -3.43); winNight.name = "roomWindowNight"; winNight.visible = false;
+  g.add(winNight);
+
+  return g;
+};
+
+/** Medali emas "?" untuk panggung FOMO (cermin btcCoinTex, tanpa simbol ₿) */
+export const fomoMedallionTex = () => ctex("fomoMedallionHD", 512, 512, (g) => {
+  g.fillStyle = "#f39c12"; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = "#ffd43b";
+  g.strokeStyle = "#241726"; g.lineWidth = 18;
+  g.beginPath(); g.arc(256, 256, 220, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "#f39c12";
+  g.beginPath(); g.arc(256, 256, 175, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = "#241726"; g.textAlign = "center";
+  g.font = "900 300px 'Segoe UI', Arial, sans-serif";
+  g.fillText("?", 256, 350);
+});
+
+/**
+ * Panggung hero FOMO (Shot 12 video #2) — cermin buildSplitSet, isinya FOMO:
+ * banner "FOMO: TAKUT KETINGGALAN / BELI KARENA PAHAM, BUKAN KARENA TAKUT",
+ * plinth kiri PANIK (merah, panah turun) vs plinth kanan PAHAM (hijau, panah naik),
+ * medali emas "?" di tengah. Dibuat karena panggung split demo membawa
+ * spanduk "SAHAM VS KRIPTO" (konten video #1) yang salah untuk video FOMO.
+ */
+export const buildFomoStageSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+
+  const floorM = lam("fomoStageFloor", () => ({ map: rep(marbleTileTex(), 3, 3) }));
+  const grassM = lam("fomoStageGrass", () => ({ map: rep(grassHD(), 4, 4) }));
+  const curbM = lam("fomoStageCurb", () => ({ map: stoneHD("fomoStageCurbHD") }));
+  const plinthLeftM = lam("fomoStagePlinthL", () => ({ color: "#7b2d26" }));
+  const plinthRightM = lam("fomoStagePlinthR", () => ({ color: "#1e824c" }));
+  const pedestalM = lam("fomoStagePedestal", () => ({ color: "#8e44ad" }));
+  const goldM = lam("fomoStageGold", () => ({ color: "#f1c40f" }));
+  const redM = lam("fomoStageRed", () => ({ color: "#e74c3c" }));
+  const greenM = lam("fomoStageGreen", () => ({ color: "#2ecc71" }));
+  const medallionM = lam("fomoStageMedallion", () => ({ map: fomoMedallionTex() }));
+  const woodM = lam("fomoStageWood", () => ({ map: beamHD() }));
+
+  const signPanikM = lam("fomoStageSignPanik", () => ({
+    map: plinthSignTex("PANIK", "BELI KARENA TAKUT", "#7b2d26", "#ff4757"),
+  }));
+  const signPahamM = lam("fomoStageSignPaham", () => ({
+    map: plinthSignTex("PAHAM", "BELI KARENA PAHAM", "#1e824c", "#2ecc71"),
+  }));
+  const bannerM = lam("fomoStageBanner", () => ({
+    map: headerBannerTex("FOMO: TAKUT KETINGGALAN", "BELI KARENA PAHAM, BUKAN KARENA TAKUT", "#1e272e", "#ffd43b"),
+  }));
+
+  // Floor: Polished marble stage foreground + grassy park behind
+  b.add(new THREE.BoxGeometry(20, 0.4, 9).translate(0, -0.2, 1.5), floorM);
+  b.add(new THREE.BoxGeometry(28, 0.4, 16).translate(0, -0.22, -10.5), grassM);
+  b.add(new THREE.BoxGeometry(12, 0.16, 3.6).translate(0, 0.04, -2.1), curbM);
+
+  // Overhead Header Frame & Banner (width = 1.68m centered at x = 0)
+  b.add(new THREE.BoxGeometry(0.14, 3.6, 0.14).translate(-1.85, 1.8, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(0.14, 3.6, 0.14).translate(1.85, 1.8, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(3.9, 0.16, 0.18).translate(0, 3.55, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(1.68, 0.44, 0.08).translate(0, 3.22, -3.12), bannerM);
+
+  // ---- LEFT PLINTH: PANIK (x = -0.78, z = -2.20) — batang jatuh + panah merah ke bawah ----
+  const lx = -0.78, lz = -2.20;
+  b.add(new THREE.BoxGeometry(1.32, 0.44, 1.24).translate(lx, 0.26, lz), plinthLeftM);
+  b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(lx + 0.30, 0.80, lz + 0.15), redM);
+  b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(lx + 0.46, 0.60, lz + 0.15), redM);
+  b.add(new THREE.ConeGeometry(0.30, 0.55, 4).rotateX(Math.PI).translate(lx - 0.16, 1.55, lz - 0.05), redM);
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(lx - 0.05, 2.66, lz + 0.32), signPanikM);
+
+  // ---- RIGHT PLINTH: PAHAM (x = +0.78, z = -2.20) — batang naik + panah hijau ke atas ----
+  const rx = 0.78, rz = -2.20;
+  b.add(new THREE.BoxGeometry(1.32, 0.44, 1.24).translate(rx, 0.26, rz), plinthRightM);
+  b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(rx - 0.38, 0.60, rz + 0.15), greenM);
+  b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(rx - 0.22, 0.80, rz + 0.15), greenM);
+  b.add(new THREE.ConeGeometry(0.30, 0.55, 4).translate(rx + 0.22, 1.55, rz - 0.08), greenM);
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(rx + 0.05, 2.66, rz + 0.32), signPahamM);
+
+  // ---- CENTER: medali emas "?" di atas pedestal ungu (x = 0, z = -2.20) ----
+  b.add(new THREE.BoxGeometry(0.9, 0.44, 0.9).translate(0, 0.26, -2.20), pedestalM);
+  b.add(new THREE.CylinderGeometry(0.46, 0.46, 0.12, 24).rotateX(Math.PI / 2).translate(0, 1.42, -2.12), goldM);
+  b.add(new THREE.BoxGeometry(0.66, 0.66, 0.04).translate(0, 1.42, -2.05), medallionM);
+
+  // Framing background trees
+  addTree(b, -2.65, 0, -4.8, 3.8, 11);
+  addTree(b, 2.65, 0, -4.8, 3.9, 23);
+  addTree(b, -3.1, 0, -8.8, 4.3, 37);
+  addTree(b, 3.1, 0, -8.8, 4.1, 49);
+
+  b.build(g, true);
+
+  // ---- Motivated HDR Glowing Accents (NOINK Bloom Layer) ----
+  const redGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.4, 0.4), fog: false });
+  const greenGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.4, 2.6, 0.8), fog: false });
+  const cyanGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 2.4, 2.8), fog: false });
+
+  const panikStrip = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.05, 0.05), redGlow);
+  panikStrip.position.set(lx, 0.50, lz + 0.64);
+  panikStrip.layers.set(NOINK);
+  g.add(panikStrip);
+
+  const pahamStrip = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.05, 0.05), greenGlow);
+  pahamStrip.position.set(rx, 0.50, rz + 0.64);
+  pahamStrip.layers.set(NOINK);
+  g.add(pahamStrip);
+
+  const medallionRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.03, 10, 28), cyanGlow);
+  medallionRing.position.set(0, 1.42, -2.02);
+  medallionRing.layers.set(NOINK);
+  g.add(medallionRing);
+
+  return g;
+};

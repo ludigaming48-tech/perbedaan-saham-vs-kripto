@@ -7,6 +7,7 @@ import {
 } from "./videos/demo/Bridge";
 import { DemoCaptionOverlay } from "./videos/demo/DemoCaptionOverlay";
 import { DemoCaptionsOnly } from "./videos/demo/CaptionsOnly";
+import { FomoShort, FomoFrames } from "./videos/fomo/Bridge";
 
 export const Root: React.FC = () => {
   return (
@@ -48,6 +49,16 @@ export const Root: React.FC = () => {
           id="DemoCaptions"
           component={DemoCaptionsOnly}
           durationInFrames={DemoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Fomo">
+        <Composition
+          id="FomoShort"
+          component={FomoShort}
+          durationInFrames={FomoFrames}
           fps={30}
           width={1080}
           height={1920}

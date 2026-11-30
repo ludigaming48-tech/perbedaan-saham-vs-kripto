@@ -98,6 +98,40 @@ export const BANG_NIK_OUTFIT: Outfit = {
   noButtons: true,
 };
 
+// CeritaCuan cast (3 karakter tetap, channel CeritaCuan) — gaya sama dengan cast demo:
+// Si Serius = jas merah + kacamata (fakta/aturan); Si Santai = headphone + dasi
+// kupu-kupu via vest (cabang vest menggambar bowtie merah) + jaket biru; Si Antusias
+// = helm oranye (hat "helmet" baru di bawah) + baju ungu.
+export const SI_SERIUS_OUTFIT: Outfit = {
+  jacket: "#c0392b",
+  pants: "#2b3442",
+  boots: "#382419",
+  hat: "hair",
+  hair: "#241915",
+  glasses: true,
+  tie: "#1a1a2e",
+  skin: "#fcfaf5",
+};
+export const SI_SANTAI_OUTFIT: Outfit = {
+  jacket: "#2e86c1",
+  vest: "#1a5276",
+  pants: "#222f3e",
+  boots: "#f5f6fa",
+  hat: "headphones",
+  hair: "#1e272e",
+  skin: "#fcfaf5",
+  noButtons: true,
+};
+export const SI_ANTUSIAS_OUTFIT: Outfit = {
+  jacket: "#6c3483",
+  pants: "#2b3442",
+  boots: "#f5f6fa",
+  hat: "helmet",
+  cap: "#e67e22",
+  skin: "#fcfaf5",
+  noButtons: true,
+};
+
 export const soldier = (v = 0, extra: Partial<Outfit> = {}): Outfit => {
   const o: Outfit = { ...RIFLEMAN, skin: SKINS[v % 4] };
   if (v % 4 === 1) o.moustache = "#4a3426";
@@ -475,6 +509,28 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
         p.ell(px, py, 32 * u, 0.06 * HH, shade(col, 0.8), ow, 0, 180, deg);
       }
     }
+  } else if (o.hat === "helmet") {
+    // Hard-hat dome (warna o.cap) + brim penuh + ridge tengah + kilau.
+    // Pola sama seperti cabang "cap": potong blob kepala di garis cut, isi dome.
+    const col = o.cap ?? "#e67e22";
+    const cut = crown + 0.30 * HH;
+    const keep = (x: number, y: number) => y < cut;
+    const n = hp.length, startIdx = Math.max(0, hp.findIndex(([x, y], i) => keep(x, y) && !keep(hp[(i + n - 1) % n][0], hp[(i + n - 1) % n][1])));
+    const arc = [...hp.slice(startIdx), ...hp.slice(0, startIdx)].filter(([x, y]) => keep(x, y))
+      .map(([x, y]) => [cx + (x - cx) * 1.04, hc + (y - hc) * 1.04] as P2);
+    if (arc.length >= 3) {
+      p.shadedFill(arc, col, mul(col, SH_FELT), light, H.a, 0.35);
+      p.poly(arc, null, ow);
+    }
+    // Brim penuh (depan + belakang) di garis cut
+    const deg = (a * 180) / Math.PI;
+    const [bx, by] = R([[cx, cut + 1.5 * u]])[0];
+    p.ell(bx, by, 0.60 * W, 0.06 * HH, shade(col, 0.72), ow, 0, 360, deg);
+    // Ridge tengah dari puncak dome ke brim
+    p.band(R([[cx, crown - 0.02 * HH], [cx, cut + 1 * u]]), shade(col, 0.8), 0.09 * W, 1.5 * u);
+    // Kilau kaca kiri-atas dome
+    const [gx, gy] = R([[cx - 26 * u, hc - 30 * u]])[0];
+    p.ell(gx, gy, 13 * u, 5.5 * u, "#ffffff", 0, 0, 360, -30);
   } else if (o.hat === "tophat") {
     const yb = crown + 0.22 * HH, ht = 0.8 * HH, wb = 0.31 * W, wt = 0.33 * W, col = "#2e2a36";
     const body = R([...sag(yb, wb).reverse(), [cx - wt, yb - ht], [cx + wt, yb - ht]]);
