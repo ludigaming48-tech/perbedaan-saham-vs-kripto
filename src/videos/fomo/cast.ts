@@ -367,14 +367,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: 1,
     }, 0.84);
 
-    // REVISI test render: bintang dihapus (menutupi badge); badge digeser ke titik bidik kamera + diperkecil supaya tidak terpotong tepi kanan
-    out.fx.push({
-      key: "fx|badge|fomo",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "FOMO: TAKUT KETINGGALAN", "FEAR OF MISSING OUT", "#ffd43b", INK),
-      x: -0.30, y: 2.02 + Math.sin(t * 3.8) * 0.03, z: -0.95,
-      w: 0.62, h: 0.36,
-    });
+    // v3 (L 21:01): SEMUA badge kotak melayang dihapus tanpa kecuali — S1 kini
+    // ECU wajah Antusias (zoom kamera di story.ts S1a); papan "3 LANGKAH ANTI FOMO"
+    // di dinding + kartu notifikasi tetap sebagai latar (bukan badge melayang).
 
     // v2 (latar S1): dinding bukan lagi polos — 2 kartu notifikasi grup chat mengambang
     // di dinding belakang, mengapit badge; kata-kata ASLI dari klip S3 (bukan fakta baru).
@@ -421,15 +416,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: 1,
     }, 0.84);
 
-    // REVISI test render: burst S2 dihapus (menutupi badge "ITU NAMANYA FOMO" f100-120)
-
-    out.fx.push({
-      key: "fx|badge|namanya-fomo",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "ITU NAMANYA FOMO", "FEAR OF MISSING OUT", "#ff4757", "#ffffff"),
-      x: 0.0, y: 2.02 + Math.sin(t * 4.2) * 0.03, z: -0.95,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "ITU NAMANYA FOMO" DIHAPUS (L 21:01) — kamera S2a/S2b dirapatkan
+    // ke Santai + Antusias; definisi FOMO tetap di VO + caption karaoke.
   } else if (id === 3) {
     // Shot 3 (180..300): KLIP 2D "GRUP CHAT PENUH CUAN" — fallback 3D (tidak dirender).
     addChar(WHO_ANTUSIAS, -0.35, 0, -0.52, {
@@ -496,15 +484,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: 1,
     }, 0.84);
 
-    // REVISI test render: burst dihapus (menutupi badge "JEBAKAN EMOSI" di f450)
-
-    out.fx.push({
-      key: "fx|badge|jebakan",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "JEBAKAN EMOSI", "HARGA NAIK = PANIK, BELI!", "#ff4757", "#ffffff"),
-      x: 0.0, y: 2.16 + Math.sin(t * 4.5) * 0.04, z: -0.92,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "JEBAKAN EMOSI" DIHAPUS (L 21:01) — S5a dirapatkan ke Antusias
+    // berjalan + insert low-macro S5m diperpanjang (mulai f445); "jebakan emosi"
+    // tetap di VO + caption + klip trap f480-539.
   } else if (id === 6) {
     // Shot 6 (540..660): "...lalu harga turun dan kamu rugi, tapi kamu nggak sadar..."
     // Si Serius menahan bahu Si Antusias yang kaget.
@@ -544,13 +526,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       w: 0.45, h: 0.45,
     });
 
-    out.fx.push({
-      key: "fx|badge|panik",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "BELI KARENA PANIK", "HARGA TURUN = RUGI", "#ff4757", "#ffffff"),
-      x: 0.0, y: 2.16 + Math.sin(t * 4.5) * 0.04, z: -0.92,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "BELI KARENA PANIK" DIHAPUS (L 21:01) — S6a/S6b zoom ke Serius
+    // menahan bahu Antusias; "panik" tetap di VO + caption karaoke.
   } else if (id === 7) {
     // Shot 7 (660..810): "Tiga langkah. Satu: tulis dulu alasanmu..."
     // Si Antusias membungkuk menulis di meja (profil, mode push) — klip kertas f700-809.
@@ -564,15 +541,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
         blink: lidAt(t, 3),
       });
 
-    out.fx.push({
-      key: "fx|badge|langkah1",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "LANGKAH 1: TULIS ALASANMU", "KENAPA MAU BELI KOIN INI?", "#2e86c1", "#ffffff"),
-      // v2: x 0.60 -> 0.68 — push-in S7a (f660-699) menggeser badge ke kiri sampai tepi kiri frame terpotong
-      // di v1 f695 (terbukti di frame v1); geser +0,08 m supaya badge utuh sampai f699.
-      x: 0.68, y: 1.85 + Math.sin(t * 4.0) * 0.03, z: -0.95,
-      w: 0.58, h: 0.36,
-    });
+    // v3: badge "LANGKAH 1: TULIS ALASANMU" DIHAPUS (L 21:01) — S7a OTS dirapatkan
+    // ke tangan + kertas Antusias (f660-699); langkah 1 tetap di VO
+    // ("Satu: tulis dulu kenapa kamu mau beli") + caption + klip kertas f700-809.
   } else if (id === 8) {
     // Shot 8 (810..960): "...Dua: tentukan batas. Berapa rugi maksimal yang kamu sanggup?"
     // Si Serius menunjuk garis batas merah di lantai; Si Antusias memperhatikan.
@@ -600,13 +571,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: -1,
     }, 0.84);
 
-    out.fx.push({
-      key: "fx|badge|langkah2",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "LANGKAH 2: TENTUKAN BATAS", "RUGI MAKSIMAL YANG SANGGUP", "#2e86c1", "#ffffff"),
-      x: 0.0, y: 2.02 + Math.sin(t * 4.0) * 0.03, z: -0.95,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "LANGKAH 2: TENTUKAN BATAS" DIHAPUS (L 21:01) — S8a/S8b zoom ke
+    // Serius + garis batas merah + Antusias; langkah 2 tetap di VO + caption.
   } else if (id === 9) {
     // Shot 9 (960..1110): "...Tiga: tidur dulu semalam."
     // Si Antusias duduk di kasur, mata tertutup, kamar malam (bulan + bintang).
@@ -621,13 +587,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: 1,
     }, 0.84);
 
-    out.fx.push({
-      key: "fx|badge|langkah3",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "LANGKAH 3: TIDUR DULU", "KEPALA DINGIN BESOK PAGI", "#2e86c1", "#ffffff"),
-      x: -0.58, y: 2.02 + Math.sin(t * 3.2) * 0.02, z: -0.95,
-      w: 0.70, h: 0.36,
-    });
+    // v3: badge "LANGKAH 3: TIDUR DULU" DIHAPUS (L 21:01) — S9a/S9b zoom lebih
+    // dekat ke Antusias di kasur (mata tertutup); langkah 3 tetap di VO + caption.
   } else if (id === 10) {
     // Shot 10 (1110..1260): "Kalau besok masih mau beli, berarti itu keputusan, bukan panik."
     // Si Antusias bangun pagi di samping kasur, meregang, kepala dingin.
@@ -645,13 +606,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: 1,
     }, 0.84);
 
-    out.fx.push({
-      key: "fx|badge|kepala-dingin",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "KEPALA DINGIN", "KEPUTUSAN, BUKAN PANIK", "#2ecc71", "#ffffff"),
-      x: -0.35, y: 2.02 + Math.sin(t * 4.0) * 0.03, z: -0.95,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "KEPALA DINGIN" DIHAPUS (L 21:01) — S10a zoom ke Antusias bangun /
+    // meregang; "kepala dingin" tetap di VO + caption karaoke.
   } else if (id === 11) {
     // Shot 11 (1260..1440): "Ingat, pasar nggak ke mana-mana. Dompetmu juga nggak ke mana-mana."
     // Si Santai menunjuk kios pasar mini; Si Antusias memegang dompet (klip f1330-1439).
@@ -679,13 +635,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: -1,
     }, 0.84);
 
-    out.fx.push({
-      key: "fx|badge|pasar",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "PASAR NGGAK KE MANA-MANA", "DOMPETMU JUGA NGGAK KE MANA-MANA", "#2ecc71", "#ffffff"),
-      x: 0.20, y: 2.02 + Math.sin(t * 4.0) * 0.03, z: -0.95,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge "PASAR NGGAK KE MANA-MANA" DIHAPUS (L 21:01) — S11a zoom ke Santai
+    // + Antusias + dompet (f1260-1329); "pasar nggak ke mana-mana" tetap di VO +
+    // caption + klip pasar f1330-1439.
   } else {
     // Shot 12 (1440..1686): "Beli karena paham, bukan karena takut."
     // Hero three-shot di panggung FOMO (golden) — penutup + CTA.
@@ -728,15 +680,9 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       facing: -1,
     }, 0.83);
 
-    // REVISI test render: burst S12 dihapus (menutupi badge penutup "BELI KARENA PAHAM" f1560-1596)
-
-    out.fx.push({
-      key: "fx|badge|paham",
-      cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "BELI KARENA PAHAM", "BUKAN KARENA TAKUT", "#ffd43b", INK),
-      x: 0.0, y: 2.02 + Math.sin(t * 4.5) * 0.04, z: -0.88,
-      w: 0.78, h: 0.36,
-    });
+    // v3: badge penutup "BELI KARENA PAHAM" DIHAPUS (L 21:01, tanpa kecuali) —
+    // S12a/S12b dirapatkan ke trio (crane + orbit dipertahankan); punchline tetap
+    // di VO + caption karaoke + panel latar PANIK/PAHAM + banner panggung.
   }
 
   return out;
