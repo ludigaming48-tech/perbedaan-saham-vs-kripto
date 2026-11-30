@@ -150,11 +150,13 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<CamPose> 
 // v2 latar: dinding bercerita FOMO — 2 kartu notifikasi grup chat di dinding belakang (cast.ts fx|notif|*)
 // + papan "3 LANGKAH ANTI FOMO" diturunkan ke y 2,60 (build.ts) supaya tidak terpotong.
 // v3 (L 21:01, badge judul DIHAPUS): ECU WAJAH — kamera rapat ke wajah Antusias
-// (z 2,70→1,70, fov 33→27, bidik y 1,52 = wajah; push-in diperlambat supaya
-// wajah tidak terpotong di akhir shot). Papan + kartu notif keluar frame di ECU —
-// mereka tetap ada sebagai latar dan terbaca penuh di S11a.
-// Aturan 0: EYE (y 1,50) / ECU (fov 27) / FRONTAL / DOLLY PELAN / DAY.
-const S1a = (f: number) => dolly([-0.42, 1.50, 1.70], [-0.35, 1.52, -0.52], pushK(f, 0, 0.002, 0.006, 20), { fov: 27, roll: -0.05 });
+// (z 2,70→1,77, fov 33→27, bidik y 1,25 = tengah wajah; push-in pelan supaya
+// dagu tidak terpotong di akhir shot). KOREKSI dari uji test-run 46437136248:
+// bidik y 1,52 TERLALU TINGGI — wajah jatuh ke bawah frame + dagu terpotong di
+// f29 (pusat wajah terukur ~1,25 dari frame uji). Papan + kartu notif keluar
+// frame di ECU — mereka tetap ada sebagai latar dan terbaca penuh di S11a.
+// Aturan 0: EYE (y 1,35) / ECU (fov 27) / FRONTAL / DOLLY PELAN / DAY.
+const S1a = (f: number) => dolly([-0.42, 1.35, 1.77], [-0.35, 1.25, -0.52], pushK(f, 0, 0.002, 0.006, 20), { fov: 27, roll: -0.05 });
 
 // Shot 2 (90..180): Two-shot glide Santai -> Antusias, lalu MCU Santai menunjuk
 // v3 (badge DIHAPUS): S2a dirapatkan (z 4,30→3,40, fov 37→33) + S2b MCU Santai
