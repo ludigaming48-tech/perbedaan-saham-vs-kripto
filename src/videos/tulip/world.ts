@@ -211,19 +211,26 @@ export class World {
       this.lampHalo.visible = true;
       // S7/S8 (night, tegang): sorot dingin redup; S1/S2: sorot hangat di atas umbi/podium.
       const tense = id === 7 || id === 8 || id === 9;
-      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(tense ? 1.1 : 1.7, tense ? 1.0 : 1.15, tense ? 1.4 : 0.50);
-      this.lampHalo.position.set(id === 7 ? 0.0 : -0.2, 2.90, id === 7 ? -2.35 : -0.95);
-      this.lampHalo.scale.setScalar(2.2 + 0.08 * Math.sin(ws.t * 4.2));
+      // v3.1: halo turun y 2,90→2,35 + skala 2,2→1,9 + redup — v3.0 halo (skala 2,2,
+      // pusat y 2,90, z -0,95/-2,35) menutupi banner y 3,28 (z -3,48) dari depan
+      // dan membakar teksnya jadi krem pucat tak terbaca (S2/S7/S9).
+      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(tense ? 0.9 : 1.3, tense ? 0.85 : 0.95, tense ? 1.2 : 0.45);
+      this.lampHalo.position.set(id === 7 ? 0.0 : -0.2, 2.35, id === 7 ? -2.35 : -0.95);
+      this.lampHalo.scale.setScalar(1.9 + 0.08 * Math.sin(ws.t * 4.2));
     } else if (ws.setKind === "market") {
       this.lampHalo.visible = true;
-      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(1.7, 1.15, 0.50);
-      this.lampHalo.position.set(0, 2.85, -2.0);
-      this.lampHalo.scale.setScalar(2.4 + 0.08 * Math.sin(ws.t * 4.2));
+      // v3.1: halo turun dari banner pasar (y 3,28) + redup — v3.0 teks
+      // "PASAR BELANDA" terbakar jadi krem pucat (S4/S5/S6).
+      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(1.3, 0.95, 0.45);
+      this.lampHalo.position.set(0, 2.35, -2.0);
+      this.lampHalo.scale.setScalar(2.0 + 0.08 * Math.sin(ws.t * 4.2));
     } else if (ws.setKind === "golden") {
       this.lampHalo.visible = true;
-      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(1.9, 1.3, 0.55);
-      this.lampHalo.position.set(0, 3.20, -3.0);
-      this.lampHalo.scale.setScalar(2.6 + 0.08 * Math.sin(ws.t * 4.2));
+      // v3.1: halo turun dari banner golden (y 3,22) + redup — v3.0 teks
+      // "TULIP MANIA • 1637" terbakar jadi krem pucat (S12).
+      (this.lampHalo.material as THREE.SpriteMaterial).color.setRGB(1.45, 1.05, 0.5);
+      this.lampHalo.position.set(0, 2.60, -3.0);
+      this.lampHalo.scale.setScalar(2.1 + 0.08 * Math.sin(ws.t * 4.2));
     } else {
       // garden (matahari siang) & white (bersih): tanpa halo lampu.
       this.lampHalo.visible = false;

@@ -1183,8 +1183,8 @@ export const buildTulipAuctionSet = () => {
   b.add(new THREE.BoxGeometry(0.55, 0.55, 0.55).translate(-0.20, 0.275, -0.95), woodM);
   b.add(new THREE.BoxGeometry(0.66, 0.10, 0.66).translate(-0.20, 0.60, -0.95), velvetM);
   // plinth kiri/kanan dengan papan fakta
-  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(-0.85, 2.66, -3.16), signUmbiM);
-  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(0.85, 2.66, -3.16), signFlowerM);
+  b.add(new THREE.BoxGeometry(1.10, 0.48, 0.08).translate(-0.70, 2.50, -3.16), signUmbiM);
+  b.add(new THREE.BoxGeometry(1.10, 0.48, 0.08).translate(0.70, 2.50, -3.16), signFlowerM);
   // deret kursi penonton (2 baris, gelap, kepala menunduk di S7/S9 lewat pose karakter)
   for (let r = 0; r < 2; r++) {
     for (let i = 0; i < 5; i++) {
@@ -1358,14 +1358,14 @@ export const buildTulipGoldenSet = () => {
   b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(lx + 0.30, 0.80, lz + 0.15), redM);
   b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(lx + 0.46, 0.60, lz + 0.15), redM);
   b.add(new THREE.ConeGeometry(0.30, 0.55, 4).rotateX(Math.PI).translate(lx - 0.16, 1.55, lz - 0.05), redM);
-  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(lx - 0.05, 2.66, lz + 0.32), signUmbiM);
+  b.add(new THREE.BoxGeometry(1.10, 0.48, 0.08).translate(lx + 0.05, 2.66, lz + 0.32), signUmbiM);
   // plinth kanan: batang naik (hijau) + papan HARGA BUKAN NILAI
   const rx = 0.78, rz = -2.20;
   b.add(new THREE.BoxGeometry(1.32, 0.44, 1.24).translate(rx, 0.26, rz), plinthRightM);
   b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(rx - 0.38, 0.60, rz + 0.15), greenM);
   b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(rx - 0.22, 0.80, rz + 0.15), greenM);
   b.add(new THREE.ConeGeometry(0.30, 0.55, 4).translate(rx + 0.22, 1.55, rz - 0.08), greenM);
-  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(rx + 0.05, 2.66, rz + 0.32), signNilaiM);
+  b.add(new THREE.BoxGeometry(1.10, 0.48, 0.08).translate(rx - 0.05, 2.66, rz + 0.32), signNilaiM);
   // tengah: pedestal + bunga tulip raksasa (cermin medali "?" FOMO)
   b.add(new THREE.BoxGeometry(0.9, 0.44, 0.9).translate(0, 0.26, -2.20), pedestalM);
   b.add(new THREE.CylinderGeometry(0.46, 0.46, 0.12, 24).rotateX(Math.PI / 2).translate(0, 1.42, -2.12), goldM);

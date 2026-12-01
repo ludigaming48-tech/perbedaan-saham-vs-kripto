@@ -192,13 +192,17 @@ const S5a = (f: number) => {
 const S5b = (f: number) => dolly([0.0, 2.10, 3.40], [0.0, 2.20, -2.55], 1, { fov: 34, roll: -0.03 });
 
 // ---- Shot 6 (899..1061): Antrean pedagang/tukang/pelaut — slow dolly menyusuri antrean
-// S6a DOLLY (f899-1060): kamera bergerak sejajar antrean x -0,80→0,80, bidik
-// tengah antrean; Antusias (tengah) memegang kunci rumah (prop "key").
-// Aturan 0: EYE / WIDE (fov 36) / 3-4 / DOLLY MENYUSURI / DAY — beda dari S5a
+// S6a DOLLY (f899-1060): kamera bergerak sejajar antrean x -0,25→0,25, bidik
+// mengikuti kamera (look-x = cam-x); Antusias (tengah) memegang kunci rumah.
+// v3.1: z 3,80→5,00 + fov 36→42 + dolly ±0,80→±0,25 + tanpa push-in —
+// v3.0: Santai (x -0,65) + Serius (x +0,65) TERPOTONG di kedua tepi
+// (setengah-lebar terlihat 0,82 < 0,95). Kini 1,23 > 1,12 (ujung terjauh).
+// Aturan 0: EYE / WIDE (fov 42) / 3-4 / DOLLY MENYUSURI / DAY — beda dari S5a
 // (tracking naik + golden) dan S7a (push-in + night) di ≥3 dimensi (Aturan 1).
 const S6a = (f: number) => {
   const u = smooth((f - 899) / 162);
-  return dolly([lerp(-0.80, 0.80, u), 1.60, 3.80], [0.0, 1.30, -0.70], pushK(f, 899, 0.0008), { fov: 36, roll: 0.02 });
+  const cx = lerp(-0.25, 0.25, u);
+  return dolly([cx, 1.60, 5.00], [cx, 1.30, -0.70], 1, { fov: 42, roll: 0.02 });
 };
 
 // ---- Shot 7 (1061..1199): Lelang Haarlem — juru lelang angkat palu, ruangan hening
@@ -243,10 +247,14 @@ const S11a = (f: number) => dolly([0.40, 1.70, 4.60], [0.0, 1.30, -0.60], 1, { f
 // ---- Shot 12 (1780..1917): Trio hero, Serius pegang umbi kecil — wide golden + crane rise
 // S12a WIDE (f1780-1859): trio utuh + banner + plinth kiri/kanan.
 // S12b CRANE + PUSH-IN (f1860-1916, glide 24f): kamera naik y 1,74→2,25 + maju
+// v3.1: z 5,00→5,30 + look-x -0,45→-0,20 + fov 34→44 — v3.0: Antusias
+// (x 0,85) setengah keluar frame kanan di akhir push-in (1,35 > 1,21).
+// Kini 1,34 > 1,27 (tepi kanan Antusias dari sumbu bidik). Glide 37→44
+// terbaca sebagai crane reveal ke umbi di telapak Serius.
 // z 5,60→5,00 + bidik ke umbi di telapak Serius (x -0,62, y 1,02).
 // Aturan 0: EYE→HIGH / WIDE (fov 37→34) / FRONTAL / CRANE + PUSH-IN / GOLDEN.
 const S12a = (f: number) => dolly([0.08, 1.74, 5.60], [0.0, 1.35, -1.25], pushK(f, 1780, 0.001), { fov: 37, roll: 0.015 });
-const S12b = (f: number) => dolly([0.30, 2.25, 5.00], [-0.45, 1.15, -0.60], 1, { fov: 34, roll: 0.015 });
+const S12b = (f: number) => dolly([0.30, 2.25, 5.30], [-0.20, 1.15, -0.60], 1, { fov: 44, roll: 0.015 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
