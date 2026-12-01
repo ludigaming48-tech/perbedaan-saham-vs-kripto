@@ -1,0 +1,155 @@
+# Render FomoShort ("FOMO: Beli Karena Takut Ketinggalan?", CeritaCuan #2) di GitHub Actions — GRATIS.
+#
+# Kenapa ini: repo PUBLIK di GitHub dapat standard runner (4 vCPU / 16 GB)
+# GRATIS dan TANPA BATAS menit. Jalur ini TERBUKTI 29 Nov 2026: mode v2
+# render-chunks.yml sukses 13/13 job dalam 5 mnt 6 dtk dinding
+# (full quality 5,97 dtk/frame; dpr 0.5 = 2,16 dtk/frame).
+#
+# Cara pakai:
+#   1. Push repo ini (termasuk src/videos/tulip/ + workflow ini) ke main.
+#   2. Tab Actions > "Render TulipShort chunks" > Run workflow > mode: test
+#      dulu (30 frame pertama, S1 hero — membuktikan FomoShort + karakter
+#      3D baru jalan di runner).
+#   3. Kalau test lolos, Run workflow > mode: full — 9 job paralel, satu per
+#      rentang 3D (total 1166 frame; rentang klip 2D TIDAK dirender — klip
+#      dibuat lokal via output/v3fix/render_clips_tulip.py).
+#   4. Download 12 artifact tulip-*.zip, lanjut splice lokal,
+#      lanjut splice lokal (pola output/v3fix/assemble-v23.py).
+#
+# Rentang 3D (shot): s1s2 0-179 | s5a 420-479 | s6 540-659 | s7a 660-699 |
+# s8 810-959 | s9 960-1109 | s10 1110-1259 | s11a 1260-1329 | s12 1440-1685.
+# Rentang klip 2D (JANGAN dirender di sini): S3 180-299, S4 300-419,
+# S5-trap 480-539, S7-kertas 700-809, S11-pasar 1330-1439.
+#
+# Kualitas: FULL quality semua chunk (props '{}') — di runner Actions
+# 6 dtk/frame masih murah; job terbesar (s12, 246f) ~25 mnt, jauh di bawah
+# timeout 330 mnt. Artifact total ~135 MB, di bawah jatah 500 MB akun Free.
+# TIDAK ada mining / crypto — ini render video biasa (Remotion + Three.js).
+
+name: Render TulipShort chunks
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 30 frame pertama saja (validasi pipeline + karakter); full = 9 rentang 3D paralel, 1166 frame"
+        required: true
+        default: test
+        type: choice
+        options:
+          - test
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  # ---- Mode test: 1 job, frame 0-29 (S1 hero), membuktikan npm ci + Chrome + FomoShort jalan ----
+  test:
+    if: inputs.mode == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames 0-29
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames-fast.mjs TulipShort out/demo/frames-tulip-test "0-29" '{}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tulip-test
+          path: out/demo/frames-tulip-test
+          retention-days: 5
+
+  # ---- Mode full: 12 job paralel, 1640 frame 3D (satu per rentang shot) ----
+  render:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "s1"
+            range: "0-230"
+            props: "{}"
+          - chunk: "s2"
+            range: "231-387"
+            props: "{}"
+          - chunk: "s3a"
+            range: "388-539"
+            props: "{}"
+          - chunk: "s3b-s4a"
+            range: "600-689"
+            props: "{}"
+          - chunk: "s5a"
+            range: "747-840"
+            props: "{}"
+          - chunk: "s6"
+            range: "899-1060"
+            props: "{}"
+          - chunk: "s7"
+            range: "1061-1198"
+            props: "{}"
+          - chunk: "s8a"
+            range: "1199-1290"
+            props: "{}"
+          - chunk: "s9"
+            range: "1353-1444"
+            props: "{}"
+          - chunk: "s10"
+            range: "1445-1723"
+            props: "{}"
+          - chunk: "s11a"
+            range: "1724-1739"
+            props: "{}"
+          - chunk: "s12"
+            range: "1780-1916"
+            props: "{}"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ matrix.chunk }} (${{ matrix.range }})
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames-fast.mjs TulipShort out/demo/frames-tulip-${{ matrix.chunk }} "${{ matrix.range }}" '${{ matrix.props }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tulip-${{ matrix.chunk }}
+          path: out/demo/frames-tulip-${{ matrix.chunk }}
+          retention-days: 5

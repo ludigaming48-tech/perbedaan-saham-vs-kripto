@@ -8,6 +8,7 @@ import {
 import { DemoCaptionOverlay } from "./videos/demo/DemoCaptionOverlay";
 import { DemoCaptionsOnly } from "./videos/demo/CaptionsOnly";
 import { FomoShort, FomoFrames } from "./videos/fomo/Bridge";
+import { TulipShort, TulipFrames } from "./videos/tulip/Bridge";
 
 export const Root: React.FC = () => {
   return (
@@ -49,6 +50,16 @@ export const Root: React.FC = () => {
           id="DemoCaptions"
           component={DemoCaptionsOnly}
           durationInFrames={DemoFrames}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      </Folder>
+      <Folder name="Tulip">
+        <Composition
+          id="TulipShort"
+          component={TulipShort}
+          durationInFrames={TulipFrames}
           fps={30}
           width={1080}
           height={1920}

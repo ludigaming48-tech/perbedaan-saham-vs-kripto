@@ -1093,3 +1093,311 @@ export const buildFomoStageSet = () => {
 
   return g;
 };
+
+// ===============================================================================================================
+// HERO SETS TULIP (CeritaCuan #3 "Tulip Mania", 1637) — pola buildFomoStageSet / buildRoomSet / buildVolatileSet.
+// Semua teks papan = fakta naskah TAHAP-3 (≤5 kata/baris), bagian set — bukan badge melayang.
+// ===============================================================================================================
+
+/** Bunga tulip Semper Augustus: kelopak merah dengan garis api putih (tekstur 512x512, latar transparan) */
+export const tulipBloomTex = () => ctex("tulipBloomHD", 512, 512, (g) => {
+  g.clearRect(0, 0, 512, 512);
+  // kelopak belakang (merah gelap)
+  g.fillStyle = "#b91c2e";
+  for (const [cx, cy, rx, ry, rot] of [[150, 240, 78, 150, -0.5], [362, 240, 78, 150, 0.5], [256, 210, 84, 165, 0]] as const) {
+    g.save(); g.translate(cx, cy); g.rotate(rot);
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  // kelopak depan (merah terang + garis api putih)
+  g.fillStyle = "#e8233a";
+  for (const [cx, cy, rx, ry, rot] of [[196, 270, 72, 140, -0.28], [316, 270, 72, 140, 0.28], [256, 285, 80, 150, 0]] as const) {
+    g.save(); g.translate(cx, cy); g.rotate(rot);
+    g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.restore();
+  }
+  // garis api putih (Semper Augustus)
+  g.strokeStyle = "#fff8f0"; g.lineWidth = 16; g.lineCap = "round";
+  for (const [x0, y0, x1, y1] of [[196, 400, 210, 180], [256, 420, 256, 160], [316, 400, 302, 180], [150, 360, 168, 220], [362, 360, 344, 220]] as const) {
+    g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + 14, (y0 + y1) / 2, x1, y1); g.stroke();
+  }
+  // putik kuning di tengah bawah
+  g.fillStyle = "#ffd43b";
+  g.beginPath(); g.arc(256, 400, 22, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#241726"; g.lineWidth = 8; g.stroke();
+});
+
+/** Papan grafik harga naik (hijau) untuk set pasar — garis + 5 batang naik */
+export const tulipChartTex = () => ctex("tulipChartHD", 768, 640, (g) => {
+  g.fillStyle = "#fffdf5"; g.fillRect(0, 0, 768, 640);
+  g.strokeStyle = "#241726"; g.lineWidth = 10; g.strokeRect(8, 8, 752, 624);
+  g.fillStyle = "#241726"; g.textAlign = "center";
+  g.font = "900 52px 'Segoe UI', Arial, sans-serif";
+  g.fillText("HARGA NAIK", 384, 78);
+  const bars = [90, 150, 230, 330, 450];
+  for (let i = 0; i < 5; i++) {
+    g.fillStyle = "#2ecc71";
+    g.fillRect(90 + i * 130, 560 - bars[i], 84, bars[i]);
+    g.strokeStyle = "#1e824c"; g.lineWidth = 6; g.strokeRect(90 + i * 130, 560 - bars[i], 84, bars[i]);
+  }
+  g.strokeStyle = "#e8233a"; g.lineWidth = 10;
+  g.beginPath(); g.moveTo(110, 470); g.lineTo(230, 400); g.lineTo(360, 320); g.lineTo(490, 210); g.lineTo(620, 100); g.stroke();
+  g.fillStyle = "#ffd43b";
+  g.beginPath(); g.arc(620, 100, 20, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#241726"; g.lineWidth = 6; g.stroke();
+});
+
+/** Balai lelang gelap (S1/S2/S7/S8/S9): lantai kayu gelap, karpet beludru merah, podium + palu, banner Haarlem */
+export const buildTulipAuctionSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+  const floorM = lam("tulipAucFloor", () => ({ map: rep(planksHD(), 3, 3), color: "#6b4a35" }));
+  const wallM = lam("tulipAucWall", () => ({ color: "#3a1f1c" }));
+  const sideM = lam("tulipAucSide", () => ({ color: "#2e1a18" }));
+  const woodM = lam("tulipAucWood", () => ({ map: beamHD() }));
+  const velvetM = lam("tulipAucVelvet", () => ({ color: "#8f1d2c" }));
+  const goldM = lam("tulipAucGold", () => ({ color: "#f1c40f" }));
+  const chairM = lam("tulipAucChair", () => ({ color: "#241722" }));
+  const rugM = lam("tulipAucRug", () => ({ map: rugTex("#7b1f26", "#e0a84c") }));
+  const bannerM = lam("tulipAucBanner", () => ({
+    map: headerBannerTex("HAARLEM • FEBRUARI 1637", "TAK ADA YANG MENAWAR", "#1e272e", "#ffd43b"),
+  }));
+  const signUmbiM = lam("tulipAucSignUmbi", () => ({
+    map: plinthSignTex("SATU UMBI", "10× GAJI SETAHUN", "#7b2d26", "#ffd43b"),
+  }));
+  const signFlowerM = lam("tulipAucSignFlower", () => ({
+    map: plinthSignTex("SEMPER AUGUSTUS", "BELASAN UMBI SAJA", "#1b4d3e", "#ff8fa0"),
+  }));
+
+  b.add(new THREE.BoxGeometry(16, 0.3, 12).translate(0, -0.15, -1.0), floorM);
+  b.add(new THREE.BoxGeometry(11.0, 5.8, 0.28).translate(0, 2.9, -3.65), wallM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(-2.35, 2.9, -0.8), sideM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(2.35, 2.9, -0.8), sideM);
+  // karpet beludru tengah
+  b.add(new THREE.BoxGeometry(2.6, 0.04, 2.4).translate(0, 0.02, -1.2), rugM);
+  // banner balai lelang
+  b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 3.28, -3.48), bannerM);
+  // podium juru lelang (tengah-belakang) + blok palu
+  b.add(new THREE.BoxGeometry(1.0, 1.05, 0.6).translate(0, 0.525, -2.35), woodM);
+  b.add(new THREE.BoxGeometry(0.9, 0.06, 0.5).translate(0, 1.08, -2.35), velvetM);
+  b.add(new THREE.BoxGeometry(0.28, 0.06, 0.2).translate(0.18, 1.14, -2.3), woodM);
+  // pedestal + bantal beludru untuk umbi (S1 macro: umbi di x -0.20, y ~0.65, z -0.95)
+  b.add(new THREE.BoxGeometry(0.55, 0.55, 0.55).translate(-0.20, 0.275, -0.95), woodM);
+  b.add(new THREE.BoxGeometry(0.66, 0.10, 0.66).translate(-0.20, 0.60, -0.95), velvetM);
+  // plinth kiri/kanan dengan papan fakta
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(-0.85, 2.66, -3.16), signUmbiM);
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(0.85, 2.66, -3.16), signFlowerM);
+  // deret kursi penonton (2 baris, gelap, kepala menunduk di S7/S9 lewat pose karakter)
+  for (let r = 0; r < 2; r++) {
+    for (let i = 0; i < 5; i++) {
+      const cx = -1.6 + i * 0.8, cz = -1.7 - r * 0.55;
+      b.add(new THREE.BoxGeometry(0.55, 0.5, 0.45).translate(cx, 0.25, cz), chairM);
+      b.add(new THREE.BoxGeometry(0.55, 0.55, 0.08).translate(cx, 0.75, cz - 0.2), chairM);
+    }
+  }
+  b.build(g, true);
+  // lampu sorot hangat di atas podium + bantal umbi (NOINK)
+  const warmMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.5, 0.6), fog: false });
+  for (const [sx, sy, sz] of [[0, 3.1, -2.35], [-0.2, 3.1, -0.95], [0, 3.1, -1.6]] as const) {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), warmMat);
+    dot.position.set(sx, sy, sz); dot.layers.set(NOINK); g.add(dot);
+  }
+  return g;
+};
+
+/** Taman Belanda 1630-an (S3/S11): rumput, baris tulip, kanal, kincir angin, pepohonan */
+export const buildTulipGardenSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+  const grassM = lam("tulipGdnGrass", () => ({ map: rep(grassHD(), 4, 4) }));
+  const pathM = lam("tulipGdnPath", () => ({ map: stoneHD("tulipGdnStoneHD") }));
+  const waterM = lam("tulipGdnWater", () => ({ color: "#3e90ac" }));
+  const woodM = lam("tulipGdnWood", () => ({ map: beamHD() }));
+  const whiteM = lam("tulipGdnWhite", () => ({ color: "#f8f6f0" }));
+  const stemM = lam("tulipGdnStem", () => ({ color: "#2e8b3a" }));
+  const redM = lam("tulipGdnRed", () => ({ color: "#e8233a" }));
+  const pinkM = lam("tulipGdnPink", () => ({ color: "#ff8fa0" }));
+  const signM = lam("tulipGdnSign", () => ({
+    map: plinthSignTex("TAMAN BELANDA", "TAHUN 1630-AN", "#1b4d3e", "#ffd43b"),
+  }));
+  b.add(new THREE.BoxGeometry(28, 0.4, 16).translate(0, -0.2, -4.0), grassM);
+  b.add(new THREE.BoxGeometry(1.4, 0.05, 8).translate(0, 0.025, -1.0), pathM);
+  // kanal di belakang
+  b.add(new THREE.BoxGeometry(10, 0.06, 0.7).translate(0, 0.03, -3.1), waterM);
+  // baris tulip (deterministik): 3 baris x 8, merah-putih berselang
+  const tr = rng(11);
+  for (let row = 0; row < 3; row++) {
+    for (let i = 0; i < 8; i++) {
+      const tx = -1.5 + i * 0.43 + (tr() - 0.5) * 0.08, tz = -1.5 - row * 0.45;
+      if (Math.abs(tx) < 0.8 && row === 0) continue; // jalan tengah tetap kosong
+      b.add(new THREE.BoxGeometry(0.025, 0.38, 0.025).translate(tx, 0.19, tz), stemM);
+      const bloom = new THREE.SphereGeometry(0.075, 10, 8);
+      bloom.scale(1, 1.35, 1);
+      const m4 = new THREE.Matrix4().setPosition(tx, 0.44, tz);
+      b.add(bloom, (row + i) % 2 === 0 ? redM : pinkM, m4);
+    }
+  }
+  // kincir angin kanan-belakang (menara + 4 baling)
+  const wx = 1.95, wz = -3.0;
+  b.add(new THREE.BoxGeometry(0.55, 1.9, 0.55).translate(wx, 0.95, wz), whiteM);
+  b.add(new THREE.ConeGeometry(0.42, 0.5, 4).translate(wx, 2.15, wz), woodM);
+  for (let k = 0; k < 4; k++) {
+    const blade = new THREE.BoxGeometry(0.09, 0.95, 0.03).translate(0, 0.48, 0);
+    const m4 = new THREE.Matrix4().makeRotationZ((k * Math.PI) / 2 + 0.4);
+    m4.setPosition(wx, 1.75, wz + 0.32);
+    b.add(blade, woodM, m4);
+  }
+  // papan taman kiri-belakang + pagar kayu rendah
+  b.add(new THREE.BoxGeometry(0.08, 1.0, 0.08).translate(-1.65, 0.5, -2.7), woodM);
+  b.add(new THREE.BoxGeometry(0.08, 1.0, 0.08).translate(-0.95, 0.5, -2.7), woodM);
+  b.add(new THREE.BoxGeometry(0.78, 0.34, 0.05).translate(-1.30, 1.15, -2.7), signM);
+  for (let i = 0; i < 6; i++) {
+    b.add(new THREE.BoxGeometry(0.06, 0.35, 0.06).translate(-2.0 + i * 0.8, 0.175, -0.6), woodM);
+  }
+  b.add(new THREE.BoxGeometry(4.4, 0.05, 0.05).translate(0, 0.32, -0.6), woodM);
+  b.build(g, true);
+  addTree(b, -2.65, 0, -4.8, 3.8, 11);
+  addTree(b, 2.65, 0, -4.8, 3.9, 23);
+  addTree(b, -3.1, 0, -8.8, 4.3, 37);
+  b.build(g, true);
+  return g;
+};
+
+/** Pasar Belanda 1630-an (S4/S5/S6): 2 kios + papan grafik harga naik + tumpukan koin emas */
+export const buildTulipMarketSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+  const floorM = lam("tulipMktFloor", () => ({ map: rep(planksHD(), 3, 3) }));
+  const wallM = lam("tulipMktWall", () => ({ color: "#7a5a3a" }));
+  const woodM = lam("tulipMktWood", () => ({ map: beamHD() }));
+  const redM = lam("tulipMktRed", () => ({ color: "#d9382e" }));
+  const whiteM = lam("tulipMktWhite", () => ({ color: "#f8f6f0" }));
+  const goldM = lam("tulipMktGold", () => ({ color: "#f1c40f" }));
+  const chartM = lam("tulipMktChart", () => ({ map: tulipChartTex() }));
+  const bannerM = lam("tulipMktBanner", () => ({
+    map: headerBannerTex("PASAR BELANDA", "ORANG KAYA BEREBUT", "#1b4d3e", "#ffd43b"),
+  }));
+  b.add(new THREE.BoxGeometry(16, 0.3, 12).translate(0, -0.15, -1.0), floorM);
+  b.add(new THREE.BoxGeometry(11.0, 5.8, 0.28).translate(0, 2.9, -3.65), wallM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(-2.35, 2.9, -0.8), woodM);
+  b.add(new THREE.BoxGeometry(0.28, 5.8, 6.5).translate(2.35, 2.9, -0.8), woodM);
+  b.add(new THREE.BoxGeometry(1.68, 0.46, 0.10).translate(0, 3.28, -3.48), bannerM);
+  // papan grafik harga naik (tengah-belakang, S5 tracking naik mengikutinya)
+  b.add(new THREE.BoxGeometry(1.30, 1.08, 0.08).translate(0, 1.55, -3.40), chartM);
+  // tangga harga di bawah papan (S5: tokoh "naik tangga harga")
+  for (let i = 0; i < 4; i++) {
+    b.add(new THREE.BoxGeometry(0.9 - i * 0.12, 0.14, 0.35).translate(-0.55 + i * 0.28, 0.07 + i * 0.14, -2.55), woodM);
+  }
+  // 2 kios dagang (kiri/kanan) + awning garis merah-putih
+  for (const sx of [-1.55, 1.55]) {
+    b.add(new THREE.BoxGeometry(0.95, 0.55, 0.55).translate(sx, 0.275, -2.0), woodM);
+    for (let i = 0; i < 5; i++) {
+      b.add(new THREE.BoxGeometry(0.21, 0.03, 0.75).rotateX(0.12).translate(sx - 0.42 + i * 0.21, 0.82, -2.0), i % 2 === 0 ? redM : whiteM);
+    }
+    b.add(new THREE.BoxGeometry(0.32, 0.26, 0.32).translate(sx - 0.2, 0.68, -1.95), woodM);
+    // tumpukan koin emas di atas kios
+    for (let k = 0; k < 3; k++) {
+      b.add(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 12).translate(sx + 0.22, 0.60 + k * 0.05, -1.95), goldM);
+    }
+  }
+  // peti + karung di lantai depan
+  b.add(new THREE.BoxGeometry(0.4, 0.32, 0.4).translate(-1.9, 0.16, -1.2), woodM);
+  b.add(new THREE.BoxGeometry(0.36, 0.28, 0.36).translate(1.9, 0.14, -1.2), woodM);
+  b.build(g, true);
+  return g;
+};
+
+/** Latar putih bersih (S10 gelembung): lantai + dinding putih tinggi, tanpa dekor */
+export const buildTulipWhiteSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+  const floorM = lam("tulipWhiteFloor", () => ({ color: "#f4f2ec" }));
+  const wallM = lam("tulipWhiteWall", () => ({ color: "#faf8f2" }));
+  const trimM = lam("tulipWhiteTrim", () => ({ color: "#d8d4c8" }));
+  b.add(new THREE.BoxGeometry(16, 0.3, 12).translate(0, -0.15, -1.0), floorM);
+  b.add(new THREE.BoxGeometry(11.0, 7.6, 0.28).translate(0, 3.8, -3.65), wallM);
+  b.add(new THREE.BoxGeometry(0.28, 7.6, 6.5).translate(-2.35, 3.8, -0.8), wallM);
+  b.add(new THREE.BoxGeometry(0.28, 7.6, 6.5).translate(2.35, 3.8, -0.8), wallM);
+  b.add(new THREE.BoxGeometry(11.0, 0.12, 0.30).translate(0, 0.10, -3.50), trimM);
+  b.build(g, true);
+  return g;
+};
+
+/** Panggung penutup golden (S12): cermin buildFomoStageSet, isinya Tulip */
+export const buildTulipGoldenSet = () => {
+  const g = new THREE.Group();
+  const b = new Batch();
+  const floorM = lam("tulipGoldFloor", () => ({ map: rep(marbleTileTex(), 3, 3) }));
+  const grassM = lam("tulipGoldGrass", () => ({ map: rep(grassHD(), 4, 4) }));
+  const curbM = lam("tulipGoldCurb", () => ({ map: stoneHD("tulipGoldCurbHD") }));
+  const plinthLeftM = lam("tulipGoldPlinthL", () => ({ color: "#7b2d26" }));
+  const plinthRightM = lam("tulipGoldPlinthR", () => ({ color: "#1e824c" }));
+  const pedestalM = lam("tulipGoldPedestal", () => ({ color: "#8e44ad" }));
+  const goldM = lam("tulipGoldGold", () => ({ color: "#f1c40f" }));
+  const redM = lam("tulipGoldRed", () => ({ color: "#e74c3c" }));
+  const greenM = lam("tulipGoldGreen", () => ({ color: "#2ecc71" }));
+  const bloomM = lam("tulipGoldBloom", () => ({ map: tulipBloomTex() }));
+  const woodM = lam("tulipGoldWood", () => ({ map: beamHD() }));
+  const signUmbiM = lam("tulipGoldSignUmbi", () => ({
+    map: plinthSignTex("SATU UMBI", "10× GAJI SETAHUN", "#7b2d26", "#ffd43b"),
+  }));
+  const signNilaiM = lam("tulipGoldSignNilai", () => ({
+    map: plinthSignTex("HARGA BUKAN NILAI", "PELAJARAN 1637", "#1e824c", "#2ecc71"),
+  }));
+  const bannerM = lam("tulipGoldBanner", () => ({
+    map: headerBannerTex("TULIP MANIA • 1637", "BUNGA YANG HARGANYA GILA", "#1e272e", "#ffd43b"),
+  }));
+  b.add(new THREE.BoxGeometry(20, 0.4, 9).translate(0, -0.2, 1.5), floorM);
+  b.add(new THREE.BoxGeometry(28, 0.4, 16).translate(0, -0.22, -10.5), grassM);
+  b.add(new THREE.BoxGeometry(12, 0.16, 3.6).translate(0, 0.04, -2.1), curbM);
+  b.add(new THREE.BoxGeometry(0.14, 3.6, 0.14).translate(-1.85, 1.8, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(0.14, 3.6, 0.14).translate(1.85, 1.8, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(3.9, 0.16, 0.18).translate(0, 3.55, -3.20), woodM);
+  b.add(new THREE.BoxGeometry(1.68, 0.44, 0.08).translate(0, 3.22, -3.12), bannerM);
+  // plinth kiri: batang jatuh (merah) + papan SATU UMBI
+  const lx = -0.78, lz = -2.20;
+  b.add(new THREE.BoxGeometry(1.32, 0.44, 1.24).translate(lx, 0.26, lz), plinthLeftM);
+  b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(lx + 0.30, 0.80, lz + 0.15), redM);
+  b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(lx + 0.46, 0.60, lz + 0.15), redM);
+  b.add(new THREE.ConeGeometry(0.30, 0.55, 4).rotateX(Math.PI).translate(lx - 0.16, 1.55, lz - 0.05), redM);
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(lx - 0.05, 2.66, lz + 0.32), signUmbiM);
+  // plinth kanan: batang naik (hijau) + papan HARGA BUKAN NILAI
+  const rx = 0.78, rz = -2.20;
+  b.add(new THREE.BoxGeometry(1.32, 0.44, 1.24).translate(rx, 0.26, rz), plinthRightM);
+  b.add(new THREE.BoxGeometry(0.15, 0.65, 0.15).translate(rx - 0.38, 0.60, rz + 0.15), greenM);
+  b.add(new THREE.BoxGeometry(0.15, 1.05, 0.15).translate(rx - 0.22, 0.80, rz + 0.15), greenM);
+  b.add(new THREE.ConeGeometry(0.30, 0.55, 4).translate(rx + 0.22, 1.55, rz - 0.08), greenM);
+  b.add(new THREE.BoxGeometry(1.18, 0.48, 0.08).translate(rx + 0.05, 2.66, rz + 0.32), signNilaiM);
+  // tengah: pedestal + bunga tulip raksasa (cermin medali "?" FOMO)
+  b.add(new THREE.BoxGeometry(0.9, 0.44, 0.9).translate(0, 0.26, -2.20), pedestalM);
+  b.add(new THREE.CylinderGeometry(0.46, 0.46, 0.12, 24).rotateX(Math.PI / 2).translate(0, 1.42, -2.12), goldM);
+  b.add(new THREE.BoxGeometry(0.66, 0.66, 0.04).translate(0, 1.42, -2.05), bloomM);
+  const confR = rng(7);
+  const confCols = ["#e8233a", "#2ecc71", "#f1c40f", "#00d2d3", "#ff8c28", "#9b59b6"];
+  const confMats = confCols.map((c, i) => lam("tulipConfetti" + i, () => ({ color: c })));
+  for (let i = 0; i < 24; i++) {
+    const cx = -1.6 + confR() * 3.2, cz = 0.3 + confR() * 1.3;
+    const geo = new THREE.BoxGeometry(0.07, 0.006, 0.05).rotateY(confR() * Math.PI).translate(cx, 0.008, cz);
+    b.add(geo, confMats[i % confMats.length]);
+  }
+  addTree(b, -2.65, 0, -4.8, 3.8, 11);
+  addTree(b, 2.65, 0, -4.8, 3.9, 23);
+  addTree(b, -3.1, 0, -8.8, 4.3, 37);
+  addTree(b, 3.1, 0, -8.8, 4.1, 49);
+  b.build(g, true);
+  const warmDotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.4, 0.5), fog: false });
+  for (let i = 0; i < 8; i++) {
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), warmDotMat);
+    dot.position.set(-1.7 + i * 0.486, 3.50, -3.05);
+    dot.layers.set(NOINK);
+    g.add(dot);
+  }
+  const redGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 0.4, 0.4), fog: false });
+  const greenGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.4, 2.6, 0.8), fog: false });
+  const cyanGlow = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 2.4, 2.8), fog: false });
+  const leftStrip = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.05, 0.05), redGlow);
+  leftStrip.position.set(lx, 0.50, lz + 0.64); leftStrip.layers.set(NOINK); g.add(leftStrip);
+  const rightStrip = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.05, 0.05), greenGlow);
+  rightStrip.position.set(rx, 0.50, rz + 0.64); rightStrip.layers.set(NOINK); g.add(rightStrip);
+  const bloomRing = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.03, 10, 28), cyanGlow);
+  bloomRing.position.set(0, 1.42, -2.02); bloomRing.layers.set(NOINK); g.add(bloomRing);
+  return g;
+};
