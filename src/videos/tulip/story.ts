@@ -143,12 +143,16 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<CamPose> 
 // S1a MACRO (f0-119): kamera rendah y 0,62, bidik umbi (x -0,20, y 0,93, z -0,95 di
 // atas bantal; pedestal kayu + bantal beludru di buildTulipAuctionSet). fov 19 =
 // macro OBJEK (Aturan 4: 18-24 hanya untuk objek, bukan karakter). Santai
-// (x 0,25) menunjuk dari tepi kanan — tangannya masuk frame saat dolly.
+// (x 0,40, z -0,85) berdiri di luar frame macro — hanya pointer-nya sesekali masuk.
 // S1b MEDIUM (f120-230): Santai utuh + umbi + karpet beludru + podium.
 // Aturan 0 S1a: LOW (y 0,62) / MACRO (fov 19) / FRONTAL / DOLLY PELAN / NIGHT.
 // Aturan 0 S1b: EYE / MEDIUM (fov 33) / FRONTAL / DOLLY PELAN / NIGHT.
 const S1a = (f: number) => dolly([-0.20, 0.62, 1.55], [-0.20, 0.93, -0.95], pushK(f, 0, 0.0008), { fov: 19, roll: 0.05 });
-const S1b = (f: number) => dolly([0.35, 1.45, 3.30], [-0.05, 1.15, -0.85], pushK(f, 120, 0.002), { fov: 33, roll: 0.03 });
+// v3.2: z 3,30→3,70 + fov 33→35 + pushK 0,002→0,0006 — v3.0/v3.1: push-in 20%
+// (k 0,80) menyempitkan setengah-lebar 0,69→0,55 < 0,67 (Santai x 0,40 +
+// setengah-badan 0,22 dari sumbu bidik) → Santai TERPOTONG tepi kanan
+// sepanjang S1b (terlihat di cue227/f227). Kini 0,76 > 0,67 di akhir shot.
+const S1b = (f: number) => dolly([0.35, 1.45, 3.70], [-0.05, 1.15, -0.85], pushK(f, 120, 0.0006), { fov: 35, roll: 0.03 });
 
 // ---- Shot 2 (231..388): Antusias melongo + tulip raksasa di belakang
 // S2a MEDIUM (f231-319): Antusias (x -0,15) + bunga raksasa FX (x 0,45, y 1,75).
