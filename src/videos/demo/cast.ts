@@ -560,12 +560,15 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       });
     }
 
+    // P3(a) v2.4 — badge DIGESER kanan (x 0.0→0.30) + naik (y 1.98→2.08) + mengecil
+    // (w 0.78→0.70): di S5a OTS badge lama terpotong jadi "WASI" di tepi kiri dan
+    // menutupi "09:00" pada jam. Verifikasi di f306 (S5a) + f355 (Hero 2).
     out.fx.push({
       key: "fx|badge|ojk",
       cw: 560, ch: 260,
       draw: (p) => fxBadge(p, "DIAWASI OJK & BEI", "AMAN & TEREGULASI RESMI", "#f39c12", "#ffffff"),
-      x: 0.0, y: 1.98 + Math.sin(t * 3.6) * 0.03, z: -0.92,
-      w: 0.78, h: 0.36,
+      x: 0.30, y: 2.08 + Math.sin(t * 3.6) * 0.03, z: -0.92,
+      w: 0.70, h: 0.36,
     });
   } else if (id === 6) {
     // Shot 6 (412..513): "...mengikuti jam operasional bursa di hari kerja."
@@ -969,7 +972,7 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
     out.fx.push({
       key: "fx|badge|komenai",
       cw: 560, ch: 260,
-      draw: (p) => fxBadge(p, "KOMEN 'AI' DI BAWAH!", "MAU BIKIN VIDEO KAYAK GINI?", "#ff4757", "#ffffff"),
+      draw: (p) => fxBadge(p, "KOMEN DI BAWAH!", "MAU BIKIN VIDEO KAYAK GINI?", "#ff4757", "#ffffff"),
       x: 0.0, y: 2.02 + Math.sin(t * 4.5) * 0.04, z: -0.88,
       w: 0.78, h: 0.36,
     });
@@ -984,6 +987,52 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
         w: 0.76, h: 0.76,
       });
     }
+  }
+
+  // ---- P7 v2.4 FOREGROUND disengaja (YT 6 T2): tepi set yang buram di depan ----
+  // Kartu billboard 1,1 m di depan kamera (≈0,3–0,5× jarak fokus), gradien
+  // gelap yang memudar ke dalam frame — menutup ~10–25% satu tepi, TIDAK PERNAH
+  // menutupi wajah (tepi saja). Warna = prop set itu (pilar/plinth/lampu).
+  // DOF pass (lensblur) ikut memburamkannya karena dekat. 8 dari 16 shot.
+  // HANYA di rentang wide/two-shot — beat macro (S5c fov 13, S9a fov 26, S11c,
+  // S13c) DIKECUALIKAN supaya foreground tidak menutupi papan/monitor.
+  const FG: Record<number, { side: -1 | 1; color: string; ranges: [number, number][] }> = {
+    1: { side: -1, color: "#1b4d3e", ranges: [[17, 53]] },      // tepi plinth Saham kiri — v2.4 resume: mulai f17 (S1b), BUKAN f0: slab FG di f0 menutupi papan "SAHAM (BEI)" (P4 hook gagal, resume-check §2a)
+    3: { side: 1, color: "#8a6d3b", ranges: [[99, 141], [180, 214]] }, // tepi podium kayu kanan
+    5: { side: -1, color: "#1b4d3e", ranges: [[290, 359]] },    // tepi meja OJK kiri
+    7: { side: 1, color: "#2c1b47", ranges: [[513, 581]] },     // tepi kubus blockchain kanan
+    9: { side: -1, color: "#0d2b3a", ranges: [[858, 989]] },    // tepi lab kripto kiri
+    11: { side: 1, color: "#1e824c", ranges: [[1123, 1259], [1348, 1396]] }, // tepi papan ARA kanan
+    13: { side: -1, color: "#5a1f1f", ranges: [[1529, 1637]] }, // tepi storm room kiri
+    15: { side: 1, color: "#8a6d3b", ranges: [[1924, 2051]] },  // tepi panggung kanan
+  };
+  const fg = FG[id];
+  if (fg && fg.ranges.some(([a, b]) => f >= a && f <= b)) {
+    const fwd = new THREE.Vector3(0, 1, 0).cross(cam.right).normalize();
+    const dist = 1.1;
+    const lat = fg.side * 0.16;
+    const px = cam.pos.x + fwd.x * dist + cam.right.x * lat;
+    const py = cam.pos.y + fwd.y * dist + 0.05;
+    const pz = cam.pos.z + fwd.z * dist + cam.right.z * lat;
+    const col = fg.color;
+    out.fx.push({
+      key: `fx|fg|s${id}`,
+      cw: 120, ch: 600,
+      draw: (p) => {
+        const g = p.g;
+        const grad = fg.side < 0
+          ? g.createLinearGradient(0, 0, 120, 0)
+          : g.createLinearGradient(120, 0, 0, 0);
+        grad.addColorStop(0, col);
+        grad.addColorStop(0.55, col + "cc");
+        grad.addColorStop(1, col + "00");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 120, 600);
+      },
+      x: px, y: py, z: pz,
+      w: 0.12, h: 1.1,
+      soft: true,
+    });
   }
 
   return out;

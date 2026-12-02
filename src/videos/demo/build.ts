@@ -249,7 +249,9 @@ export const cryptoMonitorTex = () => ctex("cryptoMonitorTexHD", 512, 320, (g) =
     g.fillRect(cx, top, 28, h);
   }
   g.fillStyle = "#ffd43b"; g.textAlign = "left";
-  fitText(g, "BTC/USD • 24/7 LIVE", 28, 52, 320, 32);
+  // v2.4 P3(b): teks digeser ke dalam (x 28→64) — di S9a lama, tepi kiri monitor
+  // keluar frame sehingga "BTC/USD" terbaca "C/USD". Kamera S9a juga ditarik mundur.
+  fitText(g, "BTC/USD • 24/7 LIVE", 64, 52, 300, 30);
 });
 
 /** Auto Rejection (ARA / ARB) Chart Board Texture */

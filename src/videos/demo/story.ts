@@ -29,22 +29,23 @@ export type ShotDef = {
 
 // 16 Shots locked to Suara original/Saham & crypto.srt
 export const SHOTS: ShotDef[] = [
-  { id: 1,  a: 0,    b: 54,   light: "golden", sunAz: 52, sunEl: 38 }, // 0.0-1.8s: "Ini saham, ini kripto." (HERO 1 at f=35)
-  { id: 2,  a: 54,   b: 99,   light: "golden", sunAz: 50, sunEl: 38 }, // 1.8-3.3s: "Sini aku jelasin bedanya." -> FLASH_AT 97
-  { id: 3,  a: 99,   b: 215,  light: "day",    sunAz: 56, sunEl: 44 }, // 3.3-7.2s: "Saham adalah bukti kepemilikan atas sebagian modal sebuah perusahaan"
-  { id: 4,  a: 215,  b: 290,  light: "day",    sunAz: 54, sunEl: 43 }, // 7.2-9.7s: "yang terdaftar di Bursa Efek. Di Indonesia,"
-  { id: 5,  a: 290,  b: 412,  light: "day",    sunAz: 58, sunEl: 45 }, // 9.7-13.7s: "aktivitas pasar saham diawasi oleh OJK dan BEI dengan waktu..." (HERO 2 at f=355)
-  { id: 6,  a: 412,  b: 513,  light: "day",    sunAz: 55, sunEl: 44 }, // 13.7-17.1s: "perdagangan yang mengikuti jam operasional bursa di hari kerja."
-  { id: 7,  a: 513,  b: 647,  light: "night",  sunAz: 46, sunEl: 36 }, // 17.1-21.6s: "Sedangkan kripto adalah aset digital yang menggunakan teknologi blockchain dan"
-  { id: 8,  a: 647,  b: 796,  light: "night",  sunAz: 48, sunEl: 36 }, // 21.6-26.5s: "bersifat terdesentralisasi tanpa otoritas pusat yang mengatur seluruh transaksinya."
-  { id: 9,  a: 796,  b: 990,  light: "night",  sunAz: 44, sunEl: 35 }, // 26.5-33.0s: "Menariknya, perdagangan kripto bisa dilakukan kapan saja, 24 jam sehari & 7 hari seminggu."
-  { id: 10, a: 990,  b: 1123, light: "night",  sunAz: 48, sunEl: 37 }, // 33.0-37.4s: "Contohnya seperti Bitcoin, Ethereum, dan Solana. Dari sisi pergerakan" (HERO 3 at f=1050)
-  { id: 11, a: 1123, b: 1397, light: "golden", sunAz: 52, sunEl: 39 }, // 37.4-46.6s: "harga, saham cenderung memiliki mekanisme pengendalian seperti auto rejection..." (HERO 4 at f=1250)
-  { id: 12, a: 1397, b: 1529, light: "golden", sunAz: 54, sunEl: 40 }, // 46.6-51.0s: "harga saham juga dipengaruhi oleh kinerja keuangan dan kondisi perusahaan."
-  { id: 13, a: 1529, b: 1728, light: "space",  sunAz: 48, sunEl: 36 }, // 51.0-57.6s: "Sedangkan kripto punya pergerakan harga yang jauh lebih fluktuatif tanpa batas auto rejection..." (HERO 5 at f=1630)
-  { id: 14, a: 1728, b: 1924, light: "space",  sunAz: 46, sunEl: 36 }, // 57.6-64.1s: "Nilainya bisa berubah drastis karena dipengaruhi sentimen pasar, tren komunitas, hingga likuiditas global."
-  { id: 15, a: 1924, b: 2052, light: "golden", sunAz: 52, sunEl: 40 }, // 64.1-68.4s: "Jadi, siapa nih yang habis gajian langsung kepikiran buat investasi saham?"
-  { id: 16, a: 2052, b: TOTAL, light: "golden", sunAz: 54, sunEl: 42 }, // 68.4-70.7s: "Komen AI kalau mau buat video kayak gini"
+  // P10 (v2.4): gerak karakter per shot — 1 gerakan, bukan hanya pose.
+  { id: 1,  a: 0,    b: 54,   light: "golden", sunAz: 52, sunEl: 38 }, // 0.0-1.8s: "Ini saham, ini kripto." (HERO 1 at f=35) — GERAK: Budi menunjuk menara saham, lalu trio menoleh ke kamera
+  { id: 2,  a: 54,   b: 99,   light: "golden", sunAz: 50, sunEl: 38 }, // 1.8-3.3s: "Sini aku jelasin bedanya." -> FLASH_AT 97 — GERAK: Nik melangkah maju + tangan terbuka mengundang
+  { id: 3,  a: 99,   b: 215,  light: "day",    sunAz: 56, sunEl: 44 }, // 3.3-7.2s: "Saham adalah bukti kepemilikan atas sebagian modal sebuah perusahaan" — GERAK: Budi berjalan ke podium + mengangkat sertifikat
+  { id: 4,  a: 215,  b: 290,  light: "day",    sunAz: 54, sunEl: 43 }, // 7.2-9.7s: "yang terdaftar di Bursa Efek. Di Indonesia," — GERAK: Darma menunjuk ticker ke atas, kepala mendongak
+  { id: 5,  a: 290,  b: 412,  light: "day",    sunAz: 58, sunEl: 45 }, // 9.7-13.7s: "aktivitas pasar saham diawasi oleh OJK dan BEI dengan waktu..." (HERO 2 at f=355) — GERAK: Budi berjalan masuk + Darma hop 2x sambil ketuk palu
+  { id: 6,  a: 412,  b: 513,  light: "day",    sunAz: 55, sunEl: 44 }, // 13.7-17.1s: "perdagangan yang mengikuti jam operasional bursa di hari kerja." — GERAK: Darma menunjuk jam dengan pointer, Budi mengangguk
+  { id: 7,  a: 513,  b: 647,  light: "night",  sunAz: 46, sunEl: 36 }, // 17.1-21.6s: "Sedangkan kripto adalah aset digital yang menggunakan teknologi blockchain dan" — GERAK: Kevin melangkah ke kubus + tangan merentang ke rantai blok
+  { id: 8,  a: 647,  b: 796,  light: "night",  sunAz: 48, sunEl: 36 }, // 21.6-26.5s: "bersifat terdesentralisasi tanpa otoritas pusat yang mengatur seluruh transaksinya." — GERAK: Kevin mengangkat ponsel + menggeleng (tanpa pusat)
+  { id: 9,  a: 796,  b: 990,  light: "night",  sunAz: 44, sunEl: 35 }, // 26.5-33.0s: "Menariknya, perdagangan kripto bisa dilakukan kapan saja, 24 jam sehari & 7 hari seminggu." — GERAK: Kevin LOMPAT 2x (hop t=30.20/31.88) + tunjuk ke atas
+  { id: 10, a: 990,  b: 1123, light: "night",  sunAz: 48, sunEl: 37 }, // 33.0-37.4s: "Contohnya seperti Bitcoin, Ethereum, dan Solana. Dari sisi pergerakan" (HERO 3 at f=1050) — GERAK: Kevin menunjuk tiap pedestal bergantian (BTC→ETH→SOL)
+  { id: 11, a: 1123, b: 1397, light: "golden", sunAz: 52, sunEl: 39 }, // 37.4-46.6s: "harga, saham cenderung memiliki mekanisme pengendalian seperti auto rejection..." (HERO 4 at f=1250) — GERAK: Darma mengetuk papan ARA, Budi menahan napas lalu lega
+  { id: 12, a: 1397, b: 1529, light: "golden", sunAz: 54, sunEl: 40 }, // 46.6-51.0s: "harga saham juga dipengaruhi oleh kinerja keuangan dan kondisi perusahaan." — GERAK: Budi menekan tombol kalkulator + mengangguk pelan
+  { id: 13, a: 1529, b: 1728, light: "space",  sunAz: 48, sunEl: 36 }, // 51.0-57.6s: "Sedangkan kripto punya pergerakan harga yang jauh lebih fluktuatif tanpa batas auto rejection..." (HERO 5 at f=1630) — GERAK: Kevin shock-hop 2x (t=53.84/55.56) + tangan menutup mulut
+  { id: 14, a: 1728, b: 1924, light: "space",  sunAz: 46, sunEl: 36 }, // 57.6-64.1s: "Nilainya bisa berubah drastis karena dipengaruhi sentimen pasar, tren komunitas, hingga likuiditas global." — GERAK: Nik merentang tangan ke dua dial, kepala mengikuti jarum
+  { id: 15, a: 1924, b: 2052, light: "golden", sunAz: 52, sunEl: 40 }, // 64.1-68.4s: "Jadi, siapa nih yang habis gajian langsung kepikiran buat investasi saham?" — GERAK: Budi melempar uang ke udara + menangkapnya sambil tertawa
+  { id: 16, a: 2052, b: TOTAL, light: "golden", sunAz: 54, sunEl: 42 }, // 68.4-70.7s: "Komen AI kalau mau buat video kayak gini" — GERAK: Nik menunjuk ke bawah (CTA) + trio mengangguk, crane-out penutup
 ];
 
 export const XFADE: Record<number, number> = { 5: 6, 7: 6, 11: 6, 13: 6, 15: 8 };
@@ -149,8 +150,11 @@ const zoom = (pos: V3, look: V3, fov: number, k: number, rest: Partial<CamPose> 
   ({ pos, look, fov: (360 / Math.PI) * Math.atan(Math.tan((fov * Math.PI) / 360) * k), ...rest });
 
 // ---- 42+ Multi-Angle Beat Framings (Extreme Scale Contrast: Wide <-> Macro Prop Insert <-> OTS <-> Low-Angle Dutch <-> High-Angle Crane) ----
-// Shot 1 (0..54): Tight Low-Angle Dutch MCU on Pak Budi & Saham Tower -> Fast whip-glide to HERO 1 (f=35) Split Arena ("Ini saham, ini kripto.")
-const S1a = (f: number) => dolly([-0.68, 1.16, 2.95], [-0.62, 1.38, -0.68], pushK(f, 0, 0.0035, 0.007, 16), { fov: 35, roll: -0.06 });
+// Shot 1 (0..54): P4 v2.4 HOOK — frame 1 HARUS berisi paradoks visual (dua dunia
+// sekaligus): S1a DILEBARKAN (pull-back + fov 42, low-angle Dutch dipertahankan)
+// sampai menara Saham (x≈-0.94) DAN monumen Kripto (x≈+0.58, ₿ raksasa) masuk
+// frame di f0; S1b tetap hero wide (framing kedua yang berbeda).
+const S1a = (f: number) => dolly([-0.55, 1.30, 4.40], [-0.05, 1.50, -1.60], pushK(f, 0, 0.0035, 0.007, 16), { fov: 44, roll: -0.06 }); // v2.4 resume-2: fov 42->44 + look x -0.05 — f0 pasca-FG-fix: "SAHAM (BEI)" utuh tapi sub-baris "MODAL PERUSAHAAN" masih terpotong "M" (~2,5%); perlu ~3% margin kiri lagi; KRIPTO kanan masih punya ~3% margin
 const S1b = (f: number) => dolly([0.0, 1.76, 5.95], [0.0, 1.32, -1.25], pushK(f, 18, 0.0024, 0.006, 20), { fov: 39, roll: 0.015 });
 
 // Shot 2 (54..99): Hard cut to tight OTS/MCU on Bang Nik ("Sini aku jelasin bedanya.") -> Dutch snap-zoom into White Flash at 97!
@@ -159,7 +163,18 @@ const S2b = (f: number) => dolly([-0.18, 1.38, 2.45], [0.0, 1.44, -0.45], pushK(
 
 // Shot 3 (99..215): Bursa Efek establishing -> Hard cut Macro Insert on Corporate Podium & Bursa Bell -> OTS Two-Shot
 const S3a = (f: number) => dolly([-0.48, 1.72, 5.45], [-0.08, 1.35, -1.25], pushK(f, 99, 0.0026), { fov: 39, roll: -0.03 });
-const S3b = (f: number) => dolly([0.10, 1.50, 3.10], [-0.50, 1.30, -0.60], pushK(f, 142, 0.0032, 0.007, 22), { fov: 36, roll: 0.05 }); // v2: audit 29 Nov — podium + Budi + sertifikat utuh
+const S3b = (f: number) => {
+  // v3fix R5 — profil SAMPING bel (R4 gagal: kamera di atas bel → kerucut tan tak terbaca + statis).
+  // Geometri (build.ts): bel = kerucut emas Ø0,30 h0,24 di tiang kayu, pusat (-0,64, 1,28, -2,05);
+  // podium hijau 1,08×0,88 + slab emas y0,90; menara kaca di (-1,06, 1,40, -2,05).
+  // Kamera setinggi bel, drift kanan 0,32u (smoothstep) + push-in 11% (bel statis → kamera yang hidup).
+  const k = Math.min(1, Math.max(0, (f - 142) / 38));
+  const e = k * k * (3 - 2 * k);
+  const pk = pushK(f, 142, 0.003, 0, 38);
+  const a = dolly([-0.25, 1.34, -0.28], [-0.66, 1.22, -2.05], pk, { fov: 26, roll: 0.02 });
+  const b = dolly([0.07, 1.30, -0.32], [-0.66, 1.22, -2.05], pk, { fov: 26, roll: 0.02 });
+  return mix(a, b, e);
+};
 const S3c = (f: number) => dolly([0.42, 1.54, 4.15], [-0.15, 1.38, -0.85], pushK(f, 180, 0.0028), { fov: 36, roll: -0.035 });
 
 // Shot 4 (215..290): Low heroic tilt up at BEI Ticker -> Glide to Two-Shot ("terdaftar di Bursa Efek. Di Indonesia,")
@@ -169,7 +184,7 @@ const S4b = (f: number) => dolly([0.45, 1.58, 4.65], [0.02, 1.38, -1.05], pushK(
 // Shot 5 (290..412): OTS behind Pak Budi -> HERO 2 (f=355) Bursa Hall Two-Shot ("diawasi oleh OJK dan BEI") -> Hard cut Macro ECU on Pak Darma Gavel & OJK Desk -> Whip-glide up to Wall Clock!
 const S5a = (f: number) => dolly([-0.90, 1.60, 3.30], [0.52, 1.35, -1.05], pushK(f, 290, 0.0028), { fov: 33, roll: -0.04 }); // v2.1 attempt-2b: OTS murni — fov 33 + pan kanan, wajah Budi keluar kiri
 const S5b = (f: number) => dolly([0.08, 1.74, 5.75], [0.0, 1.35, -1.25], pushK(f, 322, 0.0022), { fov: 39, roll: 0.015 });
-const S5c = (f: number) => dolly([0.54, 1.36, 2.38], [0.58, 1.24, -1.05], pushK(f, 360, 0.0035, 0.0075, 20), { fov: 33, roll: -0.055 });
+const S5c = (f: number) => dolly([1.87, 1.19, 0.61], [1.00, 1.14, -0.49], 1, { fov: 13, roll: 0 }); // v3fix R5 — bidik TENGAH amplop gerak palu (diukur dari mp4 final f360/370/375/380/389: kepala palu x 190–290 px, y 785–1200 px; hop f360–365 + wave): kepala ~27% lebar frame, gerak naik-turun tetap dalam frame; kepala Darma di luar atas. R2 gagal: look (1,08, 1,15, -0,55) meleset ~0,1u dari kepala sebenarnya (0,99, 1,09, -0,48) → kepala kecil di tepi kiri.
 const S5d = (f: number) => dolly([0.48, 1.90, 3.10], [0.86, 1.85, -3.35], pushK(f, 390, 0.0032, 0.0065, 20), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — jam + kepala Darma di frame
 
 // Shot 6 (412..513): Macro hold on 09:00-16:00 Operational Wall Clock -> Pull back to High-Angle Two-Shot ("jam operasional bursa di hari kerja.")
@@ -182,11 +197,15 @@ const S7b = (f: number) => dolly([-0.15, 1.90, 3.30], [0.40, 2.00, -2.60], pushK
 
 // Shot 8 (647..796): Wide diagonal cyber framing -> Hard cut ECU on Bro Kevin's Phone ("tanpa otoritas pusat") -> Lateral glide across nodes
 const S8a = (f: number) => dolly([-0.82, 1.68, 5.15], [0.10, 1.36, -1.15], pushK(f, 647, 0.0025), { fov: 39, roll: 0.035 });
-const S8b = (f: number) => dolly([0.12, 1.46, 3.20], [-0.32, 1.15, -0.52], pushK(f, 700, 0.0034, 0.0075, 24), { fov: 36, roll: -0.06 }); // v2: audit 29 Nov — kedua tangan + ponsel masuk frame
+const S8b = (f: number) => dolly([-0.23, 1.05, 0.85], [-0.23, 0.70, -0.50], 1, { fov: 20, roll: -0.03 }); // v3fix R2 — bidik ponsel y~0.88 (dagu Kevin di luar frame atas)
 const S8c = (f: number) => zoom([-0.25, 1.62, 4.85], [0.15, 1.38, -1.10], 37, pushK(f, 752, 0.0026), { roll: 0.035 });
 
 // Shot 9 (796..990): Desk-level Macro Insert on Dual 24/7 Trading Monitors -> Whip-glide to Bro Kevin jumping ("24 jam sehari & 7 hari seminggu!") -> Low Heroic Dutch
-const S9a = (f: number) => dolly([-0.48, 1.10, 2.35], [-0.88, 0.95, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 24, roll: -0.05 }); // v2.1 attempt-2: monitor-only ketat, Kevin keluar frame
+// P3(b) v2.4 — S9a DITARIK MUNDUR + look geser kiri + fov 26: monitor kiri
+// (pusat x=-1.13, tepi kiri x≈-1.39) sebelumnya keluar frame kiri sehingga
+// judul "BTC/USD" terbaca "C/USD". Tekstur juga digeser (build.ts: fitText x 28→64).
+// P5 pasang 2: S9a vs S6a — keduanya macro objek "waktu" (fov 20–26, desk-level).
+const S9a = (f: number) => dolly([-0.55, 1.12, 2.75], [-0.95, 0.98, -1.95], pushK(f, 796, 0.0032, 0.007, 24), { fov: 26, roll: -0.05 }); // v2.4: monitor kiri utuh, Kevin keluar frame
 const S9b = (f: number) => dolly([0.42, 1.54, 4.45], [-0.08, 1.42, -0.95], pushK(f, 858, 0.0028, 0.0065, 26), { fov: 37, roll: 0.045 });
 const S9c = (f: number) => dolly([-0.34, 1.08, 2.95], [-0.22, 1.48, -0.55], pushK(f, 928, 0.0035, 0.0075, 26), { fov: 34, roll: -0.065 });
 
@@ -198,22 +217,22 @@ const S10c = (f: number) => dolly([-0.52, 1.12, 2.65], [-0.44, 1.42, -0.52], pus
 // Shot 11 (1123..1397): ARA Set reveal -> HERO 4 (f=1250) Auto Rejection Two-Shot -> Hard cut High-Angle Macro Insert on 3D Green Bars hitting ARA Guardrail -> High-angle crane onto Laporan Keuangan Table!
 const S11a = (f: number) => dolly([-0.68, 1.58, 4.85], [-0.15, 1.36, -1.15], pushK(f, 1123, 0.0026), { fov: 38, roll: -0.035 });
 const S11b = (f: number) => dolly([0.08, 1.76, 5.80], [0.0, 1.34, -1.25], pushK(f, 1210, 0.0022), { fov: 39, roll: 0.015 });
-const S11c = (f: number) => dolly([-0.82, 2.05, 2.70], [-0.60, 1.60, -2.00], pushK(f, 1260, 0.0034, 0.0075, 22), { fov: 38, roll: -0.05 }); // v2: audit 29 Nov — papan BATAS ARA + guardrail + tokoh utuh
-const S11d = (f: number) => dolly([0.70, 2.00, 1.95], [0.76, 1.10, -1.80], pushK(f, 1294, 0.003, 0.0065, 22), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — kepala Budi utuh di frame bawah
+const S11c = (f: number) => dolly([-2.10, 1.62, 1.80], [-0.66, 1.45, -2.10], 1, { fov: 32, roll: -0.03 }); // v3fix R2 — mundur: papan BATAS ARA utuh + batang (Darma di luar frame)
+const S11d = (f: number) => dolly([2.00, 1.72, 0.95], [0.70, 0.98, -1.82], 1, { fov: 34, roll: 0.03 }); // v3fix R2 — mundur: lembar laporan utuh (Budi di luar frame)
 const S11e = (f: number) => dolly([0.42, 1.62, 4.65], [0.05, 1.38, -1.05], pushK(f, 1348, 0.0025), { fov: 37, roll: -0.03 });
 
 // Shot 12 (1397..1529): High-angle macro insert on Laporan Keuangan Table -> Low heroic push-in on Pak Budi & Calculator
-const S12a = (f: number) => dolly([0.55, 2.10, 2.05], [0.76, 0.98, -1.78], pushK(f, 1397, 0.003, 0.0065, 24), { fov: 34, roll: 0.045 }); // v2: audit 29 Nov — kepala Budi utuh + kalkulator + laporan
+const S12a = (f: number) => dolly([2.00, 1.72, 0.95], [0.70, 0.98, -1.82], 1, { fov: 34, roll: 0.03 }); // v3fix R2 — mundur: lembar laporan utuh (sama dgn S11d)
 const S12b = (f: number) => dolly([0.18, 1.38, 3.15], [0.42, 1.40, -0.52], pushK(f, 1456, 0.0032, 0.007, 26), { fov: 34, roll: -0.045 });
 
 // Shot 13 (1529..1728): Storm Room Dutch tilt -> HERO 5 (f=1630) Shocked Bro Kevin + Giant Rollercoaster Chart -> High-Angle Whip-Zoom onto Giant Spike & Crash -> Hard cut ECU on terrified Bro Kevin!
 const S13a = (f: number) => dolly([-0.75, 1.18, 4.35], [-0.25, 1.45, -1.25], pushK(f, 1529, 0.003, 0.0065, 26), { fov: 38, roll: -0.065 });
 const S13b = (f: number) => dolly([-0.08, 1.74, 5.75], [0.0, 1.34, -1.22], pushK(f, 1595, 0.0022), { fov: 39, roll: -0.02 });
-const S13c = (f: number) => dolly([-0.78, 2.24, 2.70], [-0.60, 1.70, -2.00], pushK(f, 1638, 0.0034, 0.0075, 20), { fov: 38, roll: -0.08 }); // v2: audit 29 Nov — papan chart + kedua panah + kepala Kevin utuh
+const S13c = (f: number) => dolly([-1.95, 2.00, 2.00], [-0.66, 1.50, -2.10], 1, { fov: 36, roll: -0.05 }); // v3fix R3 — mundur lagi + FOV 36: papan 1,22u muat (span ~1,57u), teks utuh
 const S13d = (f: number) => dolly([-0.36, 1.52, 2.38], [-0.36, 1.45, -0.52], pushK(f, 1668, 0.0038, 0.0085, 24), { fov: 31, roll: 0.085 });
 
 // Shot 14 (1728..1924): Macro Prop Insert on Global Sentiment & Liquidity Sphere -> Two-shot with Bang Nik -> Crane pull-back on "likuiditas global"
-const S14a = (f: number) => dolly([1.15, 1.48, 2.55], [0.76, 1.35, -2.00], pushK(f, 1728, 0.0032, 0.007, 24), { fov: 36, roll: -0.055 }); // v2: audit 29 Nov — sphere dan Bang Nik berdampingan
+const S14a = (f: number) => dolly([2.00, 1.55, 1.40], [0.78, 1.20, -2.05], 1, { fov: 30, roll: -0.03 }); // v3fix R2 — geser kanan+mundur: papan SENTIMEN utuh, intrusi Nik mengecil
 const S14b = (f: number) => dolly([-0.42, 1.56, 4.25], [0.05, 1.38, -0.85], pushK(f, 1798, 0.0028, 0.006, 26), { fov: 36, roll: 0.045 });
 const S14c = (f: number) => zoom([0.18, 1.82, 5.45], [0.0, 1.36, -1.15], 38, pushK(f, 1868, 0.0025), { roll: -0.035 });
 
@@ -222,7 +241,9 @@ const S15a = (f: number) => dolly([-0.38, 1.68, 5.25], [-0.05, 1.36, -1.05], pus
 const S15b = (f: number) => dolly([-0.42, 1.48, 2.85], [-0.54, 1.42, -0.54], pushK(f, 1973, 0.0034, 0.0075, 24), { fov: 33, roll: 0.05 });
 
 // Shot 16 (2052..2121): Final CTA punch push-in on Bang Nik ("Komen AI kalau mau buat video kayak gini!")
+// P1 v2.4: S16b crane-out wide untuk ~20 frame terakhir (ganti ekor statis) — shot 16 kini 2 framing.
 const S16a = (f: number) => dolly([0.16, 1.50, 3.25], [0.0, 1.40, -0.48], pushK(f, 2052, 0.0035, 0.008, 28), { fov: 34, roll: 0.045 });
+const S16b = (f: number) => dolly([0.16, 1.95, 4.90], [0.0, 1.38, -0.70], pushK(f, 2100, 0.0022), { fov: 38, roll: 0.02 });
 
 const CAMS: Record<number, Key[]> = {
   1: [
@@ -299,6 +320,7 @@ const CAMS: Record<number, Key[]> = {
   ],
   16: [
     { f: 2052, s: S16a },
+    { f: 2100, dur: 20, s: S16b }, // v2.4 P1: crane-out wide, ekor tidak statis
   ],
 };
 

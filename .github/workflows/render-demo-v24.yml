@@ -1,0 +1,158 @@
+# Render DemoShort v2.4 ("Perbedaan Saham vs Kripto", CeritaCuan #1 redo) di GitHub Actions — GRATIS.
+#
+# v2.4 (L 2 Des 09:31 "Ulang dari video pertama", 12 pelajaran YT 6):
+# klip 2D dipersingkat ke durasi beat (638f) sehingga beat karakter kembali utuh:
+# S9c lompat Kevin, S13d ECU takut, Hero 3 f1050 — semuanya dirender 3D di sini.
+# Basis rakitan HANYA frame v2.4 ini + klip render_clips_v24.py (lokal).
+#
+# Cara pakai:
+#   1. Push repo ini (termasuk src/videos/demo/ + workflow ini) ke main.
+#   2. Tab Actions > "Render DemoShort v2.4 chunks" > Run workflow > mode: test
+#      dulu (30 frame pertama, S1 hook — membuktikan DemoShort + kamera/S1a
+#      baru + foreground P7 jalan di runner).
+#   3. Kalau test lolos, Run workflow > mode: full — 12 job paralel, satu per
+#      rentang 3D (total 1483 frame; rentang klip 2D TIDAK dirender — klip
+#      dibuat lokal via output/v3fix/render_clips_v24.py).
+#   4. Download 12 artifact demo-v24-*.zip, normalisasi nama ke %04d
+#      ($((10#$n)) — JANGAN printf "%04d" 008, bug oktal bash), lanjut
+#      splice lokal (pola output/v3fix/assemble-v23.py -> assemble-v24.py).
+#
+# Rentang 3D v2.4 (inklusif): r1 0-141 | r2 180-359 | r3 458-581 | r4 647-699 |
+# r5 752-795 | r6 858-989 | r7 1020-1259 | r8 1294-1369 | r9 1529-1637 |
+# r10 1668-1727 | r11 1798-1923 | r12 1924-2120. Total 1483 frame.
+# Rentang klip 2D (JANGAN dirender di sini): S3b 142-179, S5c 360-389,
+# S5d 390-411, S6a 412-457, S7b 582-646, S8b 700-751, S9a 796-857,
+# S10a 990-1019, S11c 1260-1293, TABEL 1370-1528, S13c 1638-1667, S14a 1728-1797.
+#
+# Kualitas: FULL quality semua chunk (props '{}') — job terbesar (r7, 240f)
+# ~25-40 mnt, jauh di bawah timeout 330 mnt. Artifact total ~150 MB,
+# di bawah jatah 500 MB akun Free. TIDAK ada mining / crypto — ini render
+# video biasa (Remotion + Three.js).
+
+name: Render DemoShort v2.4 chunks
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 30 frame pertama saja (validasi pipeline + hook S1a + foreground); full = 12 rentang 3D paralel, 1483 frame"
+        required: true
+        default: test
+        type: choice
+        options:
+          - test
+          - full
+
+permissions:
+  contents: read
+
+jobs:
+  # ---- Mode test: 1 job, frame 0-29 (S1 hook), membuktikan npm ci + Chrome + DemoShort v2.4 jalan ----
+  test:
+    if: inputs.mode == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames 0-29
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames-fast.mjs DemoShort out/demo/frames-demo-v24-test "0-29" '{}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-v24-test
+          path: out/demo/frames-demo-v24-test
+          retention-days: 5
+
+  # ---- Mode full: 12 job paralel, 1483 frame 3D (satu per rentang v2.4) ----
+  render:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - chunk: "r1"
+            range: "0-141"
+            props: "{}"
+          - chunk: "r2"
+            range: "180-359"
+            props: "{}"
+          - chunk: "r3"
+            range: "458-581"
+            props: "{}"
+          - chunk: "r4"
+            range: "647-699"
+            props: "{}"
+          - chunk: "r5"
+            range: "752-795"
+            props: "{}"
+          - chunk: "r6"
+            range: "858-989"
+            props: "{}"
+          - chunk: "r7"
+            range: "1020-1259"
+            props: "{}"
+          - chunk: "r8"
+            range: "1294-1369"
+            props: "{}"
+          - chunk: "r9"
+            range: "1529-1637"
+            props: "{}"
+          - chunk: "r10"
+            range: "1668-1727"
+            props: "{}"
+          - chunk: "r11"
+            range: "1798-1923"
+            props: "{}"
+          - chunk: "r12"
+            range: "1924-2120"
+            props: "{}"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install headless-Chrome deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 ffmpeg python3
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+      - name: Locate chrome-headless-shell
+        run: |
+          CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+          if [ -z "$CHROME" ]; then npx remotion browser ensure; CHROME=$(ls node_modules/.remotion/chrome-headless-shell/*/linux64/chrome-headless-shell-linux64/chrome-headless-shell | head -1); fi
+          echo "CHROME_EXECUTABLE=$CHROME" >> "$GITHUB_ENV"
+          test -x "$CHROME" && echo "chrome OK: $CHROME" || (echo "chrome NOT FOUND"; exit 1)
+      - name: Render frames ${{ matrix.chunk }} (${{ matrix.range }})
+        env:
+          REMOTION_TMP: ${{ github.workspace }}/remotion-tmp
+        run: node scripts/render-frames-fast.mjs DemoShort out/demo/frames-demo-v24-${{ matrix.chunk }} "${{ matrix.range }}" '${{ matrix.props }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-v24-${{ matrix.chunk }}
+          path: out/demo/frames-demo-v24-${{ matrix.chunk }}
+          retention-days: 5
