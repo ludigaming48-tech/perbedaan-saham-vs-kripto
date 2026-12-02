@@ -673,8 +673,8 @@ export const stage = (ws: WorldState, cam: CamInfo): Stage => {
       key: "fx|badge|247",
       cw: 560, ch: 260,
       draw: (p) => fxBadge(p, "BUKA 24 JAM / 7 HARI!", "TRADING NON-STOP KAPAN SAJA", "#2ecc71", "#ffffff"),
-      x: 0.16, y: 1.96 + Math.sin(t * 4.2) * 0.04, z: -0.88,
-      w: 0.78, h: 0.36,
+      x: 0.06, y: 1.96 + Math.sin(t * 4.2) * 0.04, z: -0.88,
+      w: 0.62, h: 0.36, // P3 resume-3: x 0.16→0.06, w 0.78→0.62 — papan terpotong ~15% tepi kanan di f950/f961 (dpr 1, run 46803609129 r6); tepi kanan 0.55→0.37
     });
   } else if (id === 10) {
     // Shot 10 (990..1123, HERO 3 at f=1050): "Contohnya seperti Bitcoin, Ethereum, dan Solana."

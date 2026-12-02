@@ -243,7 +243,7 @@ const S15b = (f: number) => dolly([-0.42, 1.48, 2.85], [-0.54, 1.42, -0.54], pus
 // Shot 16 (2052..2121): Final CTA punch push-in on Bang Nik ("Komen AI kalau mau buat video kayak gini!")
 // P1 v2.4: S16b crane-out wide untuk ~20 frame terakhir (ganti ekor statis) — shot 16 kini 2 framing.
 const S16a = (f: number) => dolly([0.16, 1.50, 3.25], [0.0, 1.40, -0.48], pushK(f, 2052, 0.0035, 0.008, 28), { fov: 34, roll: 0.045 });
-const S16b = (f: number) => dolly([0.16, 1.95, 4.90], [0.0, 1.38, -0.70], pushK(f, 2100, 0.0022), { fov: 38, roll: 0.02 });
+const S16b = (f: number) => dolly([0.16, 1.95, 4.90], [0.0, 1.38, -0.70], pushK(f, 2100, 0.0022), { fov: 44, roll: 0.02 }); // P3 resume-3: fov 38→44 — papan tepi "MODAL PERUSAHAAN"/"KRIPTO (24/7)" terpotong di f2115/f2120 (dpr 1, run 46803609129); samakan S1a
 
 const CAMS: Record<number, Key[]> = {
   1: [
